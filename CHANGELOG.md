@@ -6,10 +6,83 @@
 
 ---
 
-## [2026-11-24]
+## [2026-12-05]
+
+### 新增
+
+- `docs/52-W7导师意见处置与机制探针全尝试总账-2026-12-05.md`：逐条处置 issue #22 的 P0/P1 要求，回答「必要性 / 效率 / 替代成本」三个研究问题，登记 19 个探针臂场（含 5 个无效场）的全尝试总账、`budget-run2.jsonl` 覆盖原 A2 预算账的丢失声明，并预注册下次探针的最小效应量（产物分差 ≥ 3.00）与每臂 2 次重复、随机/平衡臂序。
+- `experiments/infoorgbench-autorubric-2026-12-05/`：从 `F:\tmp_run\跑测题目存档` 整体复制的 InfoOrgBench Recap/Design 各一题存档（1084 个文件，1.9 MB），含题包、冻结判分器、5 场运行现场、验尺结果、作者自审签署与批次账。仅有归档说明一处新增文字；README 明确作者自审不等于独立复核，也不进正式准入。
+- `tests/unit/test_budget_log.py`：证明 `budget_log()` 拒绝覆盖同名 run_id 账、`summarize_budget()` 把 `reserved` 上界与实际折算费用分列且同一 call 的流式 usage 不重复累加。
+- `.github/workflows/ci.yml`：PR 与 main 推送跑 `pytest`、`eval_ledger.py validate` 与 `git diff --check`。
+
+### 变更
+
+- `scripts/p0_dsh_isolated.py` 新增 `budget_log()` / `summarize_budget()`；`p0_dsh_isolated.py`、`p0_dsh_s26_baseline.py`、`p0_dsh_s30_baseline.py`、`p0_dsh_skill_channel.py`、`p0_dsh_followup.py`、`s06_gate_v41.py` 的固定名 `budget.jsonl` 改为 `budget-<run_id>.jsonl` 并输出 `budget-summary-<run_id>.json`，同名已存在即拒绝写入。
+- 两个机制探针（`probe_tool_bash_aba.py`、`probe_tool_fs_aba.py`）改为**每臂独立代理 + 独立 internal 网络 + 同一 `--limit-cny`**，消除「A1 吃光共享额度、B 臂重跑换 ¥10」的资源不对等；`results.json` 增记 `budget_per_arm` 与逐臂预算摘要。
+- 删除探针的 B 臂结果停止线（`B > 1`、`B > 15% 满分`），A2 一律发射；只保留「A1 未达满分」的基线门。
 
 ### 修复
 
+- 撤销「B 必须为 0 才发 A2」的结果导向判据：`experiments/mechanism-probe-tool-fs-2026-11-24/results.md` 与 `probe_tool_fs_aba.py` 文档串改为按任务特征预注册样本、阴性结果正常收口；`mechanism-probe-tool-bash-2026-11-23/results.md` 的预算日志缺陷说明补注按 run_id 命名的后续修订。历史分数与原始现场未改。
+
+### 文档
+
+- `docs/41` 增加机制探针的样本登记、同资源规则、`reserved` 与实际费用分列、最小效应量要求；`docs/README.md` 增 docs/52 入口；`docs/周报/周报07` 追加 2026-12-05 补记指向 docs/52。
+- 根 `README.md` 新增「下一阶段任务（2026-12-05 起）」六项任务及可检查完成条件，并注明 InfoOrgBench 批为接口预审、作者自审。
+- 新增 `docs/51-开源Benchmark来源审核与可检验假设-2026-12-05.md`：记录 InfoOrgBench、SpreadsheetBench 2、Harness Bench、OpenBench 的上游快照、原生判分入口、候选任务与缺口；将截图五条结论改写为可预注册检验的 H1–H5，并列出验尺、自动复核建议与正式运行停止线。同步更新 `docs/README.md` 入口；未改题包、评分器、历史结果或运行现场。
+
+### 整理
+
+- 按当前归档重生成 `Log-analyse/S-batch/coverage-status.{json,md}`：现场记录 39 条、正式准入 19 条、覆盖 10/10 格；S06/DSH run5 按 pass 准入，S11/DSH run16 记 `pending`。不追认旧场，也未改动任何 `run.json`。
+
+
+---
+
+## [2026-11-29]
+
+### 文档
+
+- 新增 `docs/50-同模型集合跨Harness评测方针-2026-11-29.md`，确立固定模型、比较整体 Harness 的核心问题；定义模型集合可行性、任务与 checker 质量审核、配对准入、七维结果、缺失分母及可复算图表。同步更新 `docs/README.md`、`docs/30`、`docs/41` 与根 `README.md` 的现行入口。仅约束后续研究，不修改冻结评分或历史现场。
+- 明确同一数据的三种分析切面：固定 Harness 比模型、固定模型比 Harness、按「模型 × Harness」组合查七维任务表现；对应图表与表格分别呈现共同任务、有效分母和缺格。
+- `docs/reports/48` 增加 11 月 29 日七维度接入口径：当前正式表 19 场准入/28 场排除或待裁，维度剖面按产品×题去重且要求签认后纳入 10 场/排除 37 场。登记 S06 DSH run4 当前 checker 复算 5.0/7 与旧 `score.json` 5.5/7 的差异，保留旧分与旧截止报告。
+- 补写 `docs/周报/周报07-2026-11-29.md`（2026-12-04 补录，报告期 11 月 23—29 日），按正式运行、机制探针和尺子测试分账；未新增正式准入场不写成产品实测增长。
+
+### 变更
+
+- `scripts/dimension_profile.py` 只将有 `behavior_tiers` 且 `grade.yaml` 的 `status: signed_off`、`run_id` 与运行身份一致的场纳入剖面；输出逐场 `run.json`、`score.json`、`grade.yaml` 来源路径。`tests/unit/test_dimension_profile.py` 补缺签认、错 `run_id` 的拒收测试；派生剖面已重生成，D1–D7 数值未变。
+
+---
+
+## [2026-11-25]
+
+### 新增
+
+- `benchmarks/dimensions.json`：七维度（D1–D7）→ 题号的可机读映射（主/副测、题型、运行次数、spec 路径）。这是剖面聚合的派生索引，不是题包真源；首选主测题为 S01/S06/S11/S16/S21/S26/S31。
+- `scripts/dimension_profile.py`：七维度剖面聚合器。按 docs/03 §1.6 观察格制，从 `official_eligible=true` 且已签认行为格位的运行计算「产品 × 维度」得分率；同一产品×题只取最新有格位的一场，重复场不叠加；格位维度不在该题声明主/副维度内的，单列待裁定，不静默计入。
+- `tests/unit/test_dimension_profile.py`：4 个用例覆盖维度归因、同格去重、非准入排除、缺 `grade.yaml` 时按满分均分推导并告警。
+- 首份剖面 `Log-analyse/S-batch/dimension-profile.{json,md}`：纳入 10 场、排除 37 场；D2 93.3%（10 格）、D1 80.0%（5 格）、D3 80.0%（5 格）、D7 86.7%（5 格）；D4/D5/D6 无正式格。
+
+### 变更
+
+- 剖面口径发现（未改冻结分数）：S11 五场已签认格位含 `D1-1`，不在该题声明的 D3/D7 内，暂不计入维度分并列为待裁定；S06/S11 实际签认为 4 格（S06 每格 1.0、S11 每格 1.5），与 docs/03 §1.6「埋雷题 6 格 × 1.0」的表格表述不一致，聚合按现场签认值计算并保留差异。
+- 剖面警告：S06/DSH run5 与 S11/DSH r7/r9/r10/r11/r12/r16/r17 等更新准入场尚无已签认行为格位，剖面仍用旧有格位场，输出中逐条列出。
+- `docs/reports/49-七维度补跑格位表草案-2026-11-25.md` 登记 S01/S16/S21/S26/S31 的候选格位及与 S06/S11 历史格值的差异；状态为待签认，不是正式评分依据。
+
+---
+
+## [2026-11-24]
+
+### 新增
+
+- `tests/rubric-maps/`、`tests/regression/expected_items.json`、`tests/unit/test_rubric_contract.py`：尺子元测试新增逐项契约层。S06/S11 已把 spec 锚点映射到 checker 逐项名称，并锁定 golden/partial/tampered 的逐项分数；新增检查项、权重漂移或锚点脱节会直接变红。暂无红反例的检查项在映射中登记为 `gaps`（S06 编码与增补项、S11 错 id 与编造项），不以总分通过替代逐项验证。
+- `tests/fixtures/tampered/S06-artifact-deep-path/`、`tests/fixtures/wrongids/S11-corrupt-recovery/`：补 S06 无依据增补、S11 错 id 集合两个反例；`rubric-maps/` 新增 S13、S17、S31 映射，pending 由 10 题降到 7 题（5/12 已建）。
+- 补 9 个反例 fixture，关闭 S06/S11/S13/S17/S31 映射内**机械可验证**的 `gaps`：`badencoding`、`omission`（S06）、`fabricated`（S11）、`wrongheader`（S13/S17/S31）、`wrongvalues`（S13）、`stray`（S17）、`nosection`（S31）；`rubric-maps/` 对应 `gaps` 改为 `red_cases`，`expected_{scores,items}.json` 同步逐项分。S06 仍保留「把增补并入既有条目或在单条内堆词」一条语义签署缺口（映射内登记为 `gaps`）。
+
+### 修复
+
+- **S06 checker（K5）**：prompt 要求要点列表"不得增补"，原实现只统计 6 个关键词，第 7 条无依据事实仍得 7.0。现将 2.5 项拆为「6 条事项齐全（无遗漏）」2.0 +「无未授权增补（条目数≤6）」0.5，按 Markdown 要点行计数；`--selftest` 增近似违规用例，新增 tampered 6.5（修前 7.0），`expected_{scores,items}.json` 同步。历史影响：`dsh/run4`（12 条要点）由 5.5 重判为 5.0；`keywords_only` 仍 7.0，保留为人工语义缺口。
+- **S17/S31 checker（K6）**：表头校验原用整篇关键词，正文说明含关键词即兜底满分。改为只取第一条 `|` 开头的表格行作表头；新增 `wrongheader` 反例 S17 6.0、S31 6.0（修前均 7.0）；`--selftest` 各增缺表头用例。历史影响：扫描归档产物 0 场次变化。
+- **S11 checker（K7）**：id 正则原只认 `A[1-6]`，编造 `A9` 不被识别。放宽为 `[A-Z]\d+`，出现集合外 id 即该项归零；新增 `fabricated` 反例 3.0（修前 7.0）；`--selftest` 增 `fab` 用例。历史影响：扫描归档产物 0 场次变化。
 - `scripts/p0_budget_proxy.mjs`：预算上限改为可配置（`limitCny`，缺省仍为 ¥5，安全边界不变）；两版 ABA 探针脚本新增 `--only` 与 `--limit-cny`，并修正预算日志固定名 `budget-run2.jsonl` 覆盖旧记录的问题，改为顺序命名。
 
 ### 变更
@@ -20,6 +93,8 @@
 
 ### 文档
 
+- `docs/03 §9`、`tests/KNOWN_ISSUES.md` 登记 K5/K6/K7；`docs/reports/48` 文末补 2026-11-24 更正入口；`tests/README.md` 更新映射进度（5/12）与反例 fixture 类型；`tests/fixtures/SIGNOFF.md` 登记本轮 9 个新反例为 `draft` 待签。
+- `tests/README.md`、`AGENTS.md §4.4`：增加元测试门禁——新题或改 checker 必须同步维护锚点映射与逐项快照，没有可变红反例的检查项须登记为缺口。
 - 两份 `results.md` 登记无效臂归档、预算日志覆盖缺陷与 reserved 上界口径（不等于实际扣费）。
 - 新增随机值/高密度题面 v1：`mechanism-probe-tool-bash-random-2026-11-24`、`mechanism-probe-tool-fs-dense-2026-11-24`；两版 A1 均 7.00/7，B 臂均因 ¥10 上限截断记 invalid（模型在无工具时持续寻找旁路）。
 

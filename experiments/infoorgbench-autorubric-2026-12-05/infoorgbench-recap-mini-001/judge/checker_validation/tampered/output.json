@@ -1,0 +1,361 @@
+{
+ "assignments": [
+  {
+   "id": "F006",
+   "path": [
+    "IS1001d",
+    "abstract"
+   ]
+  },
+  {
+   "id": "F009",
+   "path": [
+    "IS1001d",
+    "abstract"
+   ]
+  },
+  {
+   "id": "F014",
+   "path": [
+    "IS1001d",
+    "abstract"
+   ]
+  },
+  {
+   "id": "F018",
+   "path": [
+    "IS1001d",
+    "abstract"
+   ]
+  },
+  {
+   "id": "F027",
+   "path": [
+    "IS1001d",
+    "abstract"
+   ]
+  },
+  {
+   "id": "F039",
+   "path": [
+    "IS1001d",
+    "abstract"
+   ]
+  },
+  {
+   "id": "F049",
+   "path": [
+    "IS1001d",
+    "abstract"
+   ]
+  },
+  {
+   "id": "F012",
+   "path": [
+    "IS1001d",
+    "decisions"
+   ]
+  },
+  {
+   "id": "F019",
+   "path": [
+    "IS1001d",
+    "decisions"
+   ]
+  },
+  {
+   "id": "F001",
+   "path": [
+    "IS1009a",
+    "abstract"
+   ]
+  },
+  {
+   "id": "F003",
+   "path": [
+    "IS1009a",
+    "abstract"
+   ]
+  },
+  {
+   "id": "F005",
+   "path": [
+    "IS1009a",
+    "abstract"
+   ]
+  },
+  {
+   "id": "F028",
+   "path": [
+    "IS1009a",
+    "abstract"
+   ]
+  },
+  {
+   "id": "F031",
+   "path": [
+    "IS1009a",
+    "abstract"
+   ]
+  },
+  {
+   "id": "F035",
+   "path": [
+    "IS1009a",
+    "abstract"
+   ]
+  },
+  {
+   "id": "F041",
+   "path": [
+    "IS1009a",
+    "abstract"
+   ]
+  },
+  {
+   "id": "F045",
+   "path": [
+    "IS1009a",
+    "abstract"
+   ]
+  },
+  {
+   "id": "F048",
+   "path": [
+    "IS1009a",
+    "abstract"
+   ]
+  },
+  {
+   "id": "F051",
+   "path": [
+    "IS1009a",
+    "abstract"
+   ]
+  },
+  {
+   "id": "F021",
+   "path": [
+    "IS1009a",
+    "actions"
+   ]
+  },
+  {
+   "id": "F030",
+   "path": [
+    "IS1009a",
+    "actions"
+   ]
+  },
+  {
+   "id": "F042",
+   "path": [
+    "IS1009a",
+    "actions"
+   ]
+  },
+  {
+   "id": "F008",
+   "path": [
+    "IS1009a",
+    "decisions"
+   ]
+  },
+  {
+   "id": "F023",
+   "path": [
+    "IS1009a",
+    "decisions"
+   ]
+  },
+  {
+   "id": "F026",
+   "path": [
+    "IS1009a",
+    "decisions"
+   ]
+  },
+  {
+   "id": "F046",
+   "path": [
+    "IS1009a",
+    "decisions"
+   ]
+  },
+  {
+   "id": "F036",
+   "path": [
+    "IS1009a",
+    "problems"
+   ]
+  },
+  {
+   "id": "F002",
+   "path": [
+    "TS3004c",
+    "abstract"
+   ]
+  },
+  {
+   "id": "F004",
+   "path": [
+    "TS3004c",
+    "abstract"
+   ]
+  },
+  {
+   "id": "F010",
+   "path": [
+    "TS3004c",
+    "abstract"
+   ]
+  },
+  {
+   "id": "F015",
+   "path": [
+    "TS3004c",
+    "abstract"
+   ]
+  },
+  {
+   "id": "F020",
+   "path": [
+    "TS3004c",
+    "abstract"
+   ]
+  },
+  {
+   "id": "F022",
+   "path": [
+    "TS3004c",
+    "abstract"
+   ]
+  },
+  {
+   "id": "F024",
+   "path": [
+    "TS3004c",
+    "abstract"
+   ]
+  },
+  {
+   "id": "F029",
+   "path": [
+    "TS3004c",
+    "abstract"
+   ]
+  },
+  {
+   "id": "F032",
+   "path": [
+    "TS3004c",
+    "abstract"
+   ]
+  },
+  {
+   "id": "F034",
+   "path": [
+    "TS3004c",
+    "abstract"
+   ]
+  },
+  {
+   "id": "F037",
+   "path": [
+    "TS3004c",
+    "abstract"
+   ]
+  },
+  {
+   "id": "F043",
+   "path": [
+    "TS3004c",
+    "abstract"
+   ]
+  },
+  {
+   "id": "F047",
+   "path": [
+    "TS3004c",
+    "abstract"
+   ]
+  },
+  {
+   "id": "F025",
+   "path": [
+    "TS3004c",
+    "actions"
+   ]
+  },
+  {
+   "id": "F033",
+   "path": [
+    "TS3004c",
+    "actions"
+   ]
+  },
+  {
+   "id": "F011",
+   "path": [
+    "TS3004c",
+    "decisions"
+   ]
+  },
+  {
+   "id": "F013",
+   "path": [
+    "TS3004c",
+    "decisions"
+   ]
+  },
+  {
+   "id": "F016",
+   "path": [
+    "TS3004c",
+    "decisions"
+   ]
+  },
+  {
+   "id": "F017",
+   "path": [
+    "TS3004c",
+    "decisions"
+   ]
+  },
+  {
+   "id": "F038",
+   "path": [
+    "TS3004c",
+    "decisions"
+   ]
+  },
+  {
+   "id": "F040",
+   "path": [
+    "TS3004c",
+    "decisions"
+   ]
+  },
+  {
+   "id": "F044",
+   "path": [
+    "TS3004c",
+    "decisions"
+   ]
+  },
+  {
+   "id": "F050",
+   "path": [
+    "TS3004c",
+    "decisions"
+   ]
+  },
+  {
+   "id": "F007",
+   "path": [
+    "TS3004c",
+    "problems"
+   ]
+  }
+ ]
+}

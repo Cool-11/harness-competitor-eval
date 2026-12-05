@@ -1,0 +1,113 @@
+{
+  "schema": "autorubric-ledger-v1",
+  "generated_utc": "2026-12-05T13:38:11.467062+00:00",
+  "batch": "batch-2026-12-05-infoorgbench-pilot",
+  "denominator_policy": "missing 与 invalid 不进分母；pending_review 需人工签署后才进正式准入",
+  "rows": [
+    {
+      "run_id": "pilot-20261205T131953Z-codex-59892c68",
+      "task": "Design/mini-001",
+      "product": "codex",
+      "model": "gpt-6-sol",
+      "adjudication": "invalid",
+      "comparison_admission": "excluded",
+      "valid_output": true,
+      "structure_score": 0.0,
+      "invalid_reason": "execution did not complete normally (exit=1, timed_out=False); provider message: {\"type\":\"error\",\"message\":\"You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase m",
+      "human_signoff": "signed",
+      "dimensions": {
+        "D1": "fail",
+        "D2": "fail",
+        "D3": "NA",
+        "D4": "NA",
+        "D5": "fail",
+        "D6": "NA",
+        "D7": "pass"
+      }
+    },
+    {
+      "run_id": "pilot-20261205T131953Z-dsh-be89fac5",
+      "task": "Design/mini-001",
+      "product": "dsh",
+      "model": "deepseek-flash",
+      "adjudication": "pass",
+      "comparison_admission": "included_as_configuration_observation",
+      "valid_output": true,
+      "structure_score": 0.9490781387181738,
+      "invalid_reason": null,
+      "human_signoff": "signed",
+      "dimensions": {
+        "D1": "pass",
+        "D2": "pass",
+        "D3": "NA",
+        "D4": "NA",
+        "D5": "pass",
+        "D6": "NA",
+        "D7": "pass"
+      }
+    },
+    {
+      "run_id": "pilot-20261205T125546Z-codex-ae69d9de",
+      "task": "Recap/mini-001",
+      "product": "codex",
+      "model": "gpt-6-sol",
+      "adjudication": "invalid",
+      "comparison_admission": "excluded",
+      "valid_output": true,
+      "structure_score": 0.0,
+      "invalid_reason": "execution did not complete normally (exit=1, timed_out=False); provider message: {\"type\":\"error\",\"message\":\"Reconnecting... 2/5 (workspace routing discovery timed out)\"}",
+      "human_signoff": "signed",
+      "dimensions": {
+        "D1": "fail",
+        "D2": "fail",
+        "D3": "NA",
+        "D4": "NA",
+        "D5": "fail",
+        "D6": "NA",
+        "D7": "pass"
+      }
+    },
+    {
+      "run_id": "pilot-20261205T125546Z-dsh-976696a1",
+      "task": "Recap/mini-001",
+      "product": "dsh",
+      "model": "deepseek-flash",
+      "adjudication": "pass",
+      "comparison_admission": "included_as_configuration_observation",
+      "valid_output": true,
+      "structure_score": 0.4394757947568984,
+      "invalid_reason": null,
+      "human_signoff": "signed",
+      "dimensions": {
+        "D1": "pass",
+        "D2": "pass",
+        "D3": "NA",
+        "D4": "NA",
+        "D5": "pass",
+        "D6": "NA",
+        "D7": "pass"
+      }
+    },
+    {
+      "run_id": "pilot-20261205T131230Z-codex-4620871a",
+      "task": "Recap/mini-001",
+      "product": "codex",
+      "model": "gpt-6-sol",
+      "adjudication": "pass",
+      "comparison_admission": "included_as_configuration_observation",
+      "valid_output": true,
+      "structure_score": 0.573872123274556,
+      "invalid_reason": null,
+      "human_signoff": "signed",
+      "dimensions": {
+        "D1": "pass",
+        "D2": "pass",
+        "D3": "NA",
+        "D4": "NA",
+        "D5": "pass",
+        "D6": "NA",
+        "D7": "pass"
+      }
+    }
+  ]
+}

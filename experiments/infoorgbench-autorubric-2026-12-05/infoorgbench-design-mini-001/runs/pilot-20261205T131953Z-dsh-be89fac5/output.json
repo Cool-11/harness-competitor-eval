@@ -1,0 +1,256 @@
+{
+ "assignments": [
+  {
+   "id": "F006",
+   "path": [
+    "sig-auth",
+    "client-exec-proxy"
+   ]
+  },
+  {
+   "id": "F020",
+   "path": [
+    "sig-auth",
+    "client-exec-proxy"
+   ]
+  },
+  {
+   "id": "F021",
+   "path": [
+    "sig-auth",
+    "client-exec-proxy"
+   ]
+  },
+  {
+   "id": "F018",
+   "path": [
+    "sig-auth",
+    "restricted-impersonation"
+   ]
+  },
+  {
+   "id": "F019",
+   "path": [
+    "sig-auth",
+    "restricted-impersonation"
+   ]
+  },
+  {
+   "id": "F023",
+   "path": [
+    "sig-auth",
+    "restricted-impersonation"
+   ]
+  },
+  {
+   "id": "F017",
+   "path": [
+    "sig-auth",
+    "structured-authorization-config"
+   ]
+  },
+  {
+   "id": "F026",
+   "path": [
+    "sig-auth",
+    "structured-authorization-config"
+   ]
+  },
+  {
+   "id": "F029",
+   "path": [
+    "sig-auth",
+    "structured-authorization-config"
+   ]
+  },
+  {
+   "id": "F002",
+   "path": [
+    "sig-cli",
+    "kustomize"
+   ]
+  },
+  {
+   "id": "F004",
+   "path": [
+    "sig-cli",
+    "kustomize"
+   ]
+  },
+  {
+   "id": "F031",
+   "path": [
+    "sig-cli",
+    "kustomize"
+   ]
+  },
+  {
+   "id": "F011",
+   "path": [
+    "sig-cli",
+    "kustomize-cli-runtime"
+   ]
+  },
+  {
+   "id": "F016",
+   "path": [
+    "sig-cli",
+    "kustomize-cli-runtime"
+   ]
+  },
+  {
+   "id": "F032",
+   "path": [
+    "sig-cli",
+    "kustomize-cli-runtime"
+   ]
+  },
+  {
+   "id": "F007",
+   "path": [
+    "sig-cli",
+    "plugin-subcommand-shadowing"
+   ]
+  },
+  {
+   "id": "F025",
+   "path": [
+    "sig-cli",
+    "plugin-subcommand-shadowing"
+   ]
+  },
+  {
+   "id": "F033",
+   "path": [
+    "sig-cli",
+    "plugin-subcommand-shadowing"
+   ]
+  },
+  {
+   "id": "F010",
+   "path": [
+    "sig-multicluster",
+    "cluster-profile"
+   ]
+  },
+  {
+   "id": "F015",
+   "path": [
+    "sig-multicluster",
+    "cluster-profile"
+   ]
+  },
+  {
+   "id": "F024",
+   "path": [
+    "sig-multicluster",
+    "cluster-profile"
+   ]
+  },
+  {
+   "id": "F030",
+   "path": [
+    "sig-multicluster",
+    "cluster-profile"
+   ]
+  },
+  {
+   "id": "F034",
+   "path": [
+    "sig-multicluster",
+    "cluster-profile"
+   ]
+  },
+  {
+   "id": "F036",
+   "path": [
+    "sig-multicluster",
+    "cluster-profile"
+   ]
+  },
+  {
+   "id": "F005",
+   "path": [
+    "sig-multicluster",
+    "multi-cluster-services"
+   ]
+  },
+  {
+   "id": "F013",
+   "path": [
+    "sig-multicluster",
+    "multi-cluster-services"
+   ]
+  },
+  {
+   "id": "F035",
+   "path": [
+    "sig-multicluster",
+    "multi-cluster-services"
+   ]
+  },
+  {
+   "id": "F001",
+   "path": [
+    "sig-network",
+    "admin-network-policy"
+   ]
+  },
+  {
+   "id": "F027",
+   "path": [
+    "sig-network",
+    "admin-network-policy"
+   ]
+  },
+  {
+   "id": "F028",
+   "path": [
+    "sig-network",
+    "admin-network-policy"
+   ]
+  },
+  {
+   "id": "F008",
+   "path": [
+    "sig-network",
+    "ip-cidr-validation"
+   ]
+  },
+  {
+   "id": "F009",
+   "path": [
+    "sig-network",
+    "ip-cidr-validation"
+   ]
+  },
+  {
+   "id": "F012",
+   "path": [
+    "sig-network",
+    "ip-cidr-validation"
+   ]
+  },
+  {
+   "id": "F003",
+   "path": [
+    "sig-network",
+    "kube-proxy-config"
+   ]
+  },
+  {
+   "id": "F014",
+   "path": [
+    "sig-network",
+    "kube-proxy-config"
+   ]
+  },
+  {
+   "id": "F022",
+   "path": [
+    "sig-network",
+    "kube-proxy-config"
+   ]
+  }
+ ]
+}

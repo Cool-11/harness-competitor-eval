@@ -1,0 +1,7 @@
+2026-12-05T13:06:49.625713Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out
+2026-12-05T13:06:49.629283Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out
+2026-12-05T13:06:54.658919Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out
+2026-12-05T13:07:10.784315Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (https://chatgpt.com/backend-api/ps/mcp)")))
+2026-12-05T13:07:19.679644Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (https://chatgpt.com/backend-api/ps/mcp)")))
+2026-12-05T13:07:40.710895Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (https://chatgpt.com/backend-api/ps/mcp)")))
+2026-12-05T13:07:49.676766Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (https://chatgpt.com/backend-api/ps/mcp)")))

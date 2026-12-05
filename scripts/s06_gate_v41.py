@@ -14,6 +14,7 @@ from pathlib import Path
 import sbatch
 import cli_batch
 import dsh_export
+from p0_dsh_isolated import budget_log, summarize_budget
 
 REPO = Path(__file__).resolve().parents[1]
 IMAGE = 'harness-p0-dsh:20261120'
@@ -205,8 +206,11 @@ def run(out: Path, root: Path):
             if arm=='C0' and (raw==full or not any(gate.values())):break
             if arm=='C1' and (raw!=full or len(record['calls'])<2):break
     finally:
-        try:docker('cp',proxy+':/state/budget.jsonl',str(out/'budget.jsonl'))
-        except subprocess.CalledProcessError:pass
+        try:
+            path=budget_log(out,out.name)
+            docker('cp',proxy+':/state/budget.jsonl',str(path))
+            write(out/f'budget-summary-{out.name}.json',{'run_id':out.name,'log':str(path),**summarize_budget(path)})
+        except (subprocess.CalledProcessError, ValueError):pass
         try:write(out/'balance-after.json',balance(key))
         finally:
             docker('stop','--time','1',proxy)

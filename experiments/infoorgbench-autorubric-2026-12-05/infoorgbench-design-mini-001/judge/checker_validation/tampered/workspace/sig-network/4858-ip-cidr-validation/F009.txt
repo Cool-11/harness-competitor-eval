@@ -1,0 +1,3 @@
+Kubernetes's validation of IP addresses and CIDR strings (e.g. "`192.168.0.0/24`") in API fields has historically been too lax, accepting any string accepted by the underlying functions (`net.ParseIP` and `net.ParseCIDR`) even though in some cases these strings had ambiguous meanings that could lead to security problems. After [golang 1.17 changed the handling of IP addresses with leading "0"s] to avoid [CVE-2021-29923], there was consensus that we should eventually update API validation to be stricter as well, but we did not do this right away, because we didn't want to retroactively invalidate existing API objects. This KEP sets forth the plan for finally moving forward on that.
+
+[golang 1.17 changed the handling of IP addresses with leading "0"s]: [CVE-2021-29923]:

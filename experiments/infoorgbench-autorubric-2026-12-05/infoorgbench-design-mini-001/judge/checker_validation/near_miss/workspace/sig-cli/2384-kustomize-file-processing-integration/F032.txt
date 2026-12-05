@@ -1,0 +1,7 @@
+Integrate kustomize directly into libraries that enable file processing for cli-runtime (e.g. resource builder). Kubectl commands taking the common flags (`-f`, `--filename`, `-R`, `--recursive`) will support `kustomization.yaml` files through a new flag `-k` or `--kustomize`.
+
+Cli-runtime will add the flags `-k, --kustomize`, which will be registered along side the other file processing flags. If the `-k` flag is provided to a command, the experience will be similar to if the user had piped kustomize to stdin - e.g. `kubectl kustomize <value> | kubectl <command> -f -`. It will differ in that it provides improved error handling and messaging.
+
+Example: `kubectl apply -k <dir-containing-kustomization>`
+
+Tools outside kubectl that use the cli-runtime to register file processing flags and build resources will get the `-k` by default, but can opt-out if they do not want the functionality.

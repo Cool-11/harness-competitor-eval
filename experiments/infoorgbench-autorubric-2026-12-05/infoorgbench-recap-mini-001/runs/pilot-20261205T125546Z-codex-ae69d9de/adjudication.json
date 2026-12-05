@@ -1,0 +1,25 @@
+{
+  "schema": "autorubric-adjudication-v1",
+  "run_id": "pilot-20261205T125546Z-codex-ae69d9de",
+  "task": "Recap/mini-001",
+  "product": "codex",
+  "model": "gpt-6-sol",
+  "checked_utc": "2026-12-05T13:26:04.337461+00:00",
+  "mechanical_checks": {
+    "executed": true,
+    "prompt_hash_match": true,
+    "artifact_manifest_match": true,
+    "isolation_preflight": true,
+    "timed_out": false,
+    "exit_code": 1,
+    "provider_error": "{\"type\":\"error\",\"message\":\"Reconnecting... 2/5 (workspace routing discovery timed out)\"}",
+    "valid_output": true,
+    "structure_score": 0.0
+  },
+  "suggested_adjudication": "invalid",
+  "suggested_comparison_admission": "excluded",
+  "reasons": [
+    "execution did not complete normally (exit=1, timed_out=False); provider message: {\"type\":\"error\",\"message\":\"Reconnecting... 2/5 (workspace routing discovery timed out)\"}"
+  ],
+  "note": "mechanical suggestion only; formal admission stays manual per docs/22"
+}

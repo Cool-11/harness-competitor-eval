@@ -194,8 +194,12 @@ def run(out: Path, root: Path) -> None:
         base.docker('stop', '--time', '1', name)
     finally:
         try:
-            base.docker('cp', proxy + ':/state/budget.jsonl', str(out / 'budget.jsonl'))
-        except subprocess.CalledProcessError:
+            path = base.budget_log(out, out.name)
+            base.docker('cp', proxy + ':/state/budget.jsonl', str(path))
+            base.write(out / f'budget-summary-{out.name}.json',
+                       {'run_id': out.name, 'log': str(path),
+                        **base.summarize_budget(path)})
+        except (subprocess.CalledProcessError, ValueError):
             pass
         try:
             base.write(out / 'balance-after.json', base.balance(key))

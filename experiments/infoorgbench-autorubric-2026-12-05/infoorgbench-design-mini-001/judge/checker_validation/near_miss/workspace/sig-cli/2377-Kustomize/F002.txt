@@ -1,0 +1,7 @@
+The kubectl command provides a cli for: accessing the Kubernetes apis through json or yaml configuration porcelain commands for generating and transforming configuration off of command line flags.
+
+Examples: Generate a configmap or secret from a text or binary file `kubectl create configmap`, `kubectl create secret` Users can manage their configmaps and secrets text and binary files Create or update fields that cut across other fields and objects `kubectl label`, `kubectl annotate` Users can add and update labels for all objects composing an application Transform an existing declarative configuration without forking it `kubectl patch` Users may generate multiple variations of the same workload Transform live resources arbitrarily without auditing `kubectl edit`
+
+To create a Secret from a binary file, users must first base64 encode the binary file and then create a Secret yaml config from the resulting data. Because the source of truth is actually the binary file, not the config, users must write scripting and tooling to keep the 2 sources consistent.
+
+Instead, users should be able to access the simple, but necessary, functionality available in the imperative kubectl commands from their declarative workflow.

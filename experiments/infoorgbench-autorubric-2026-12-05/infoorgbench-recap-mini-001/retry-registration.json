@@ -1,0 +1,12 @@
+{
+  "reason": "container direct network cannot reach model service; retry uses host.docker.internal proxy",
+  "prior_run_id": "pilot-20261205T125546Z-codex-ae69d9de",
+  "runs": [
+    {
+      "run_id": "pilot-20261205T131230Z-codex-4620871a",
+      "product": "codex",
+      "model": "gpt-6-sol",
+      "path": "F:\\tmp_run\\跑测题目存档\\infoorgbench-recap-mini-001\\runs\\pilot-20261205T131230Z-codex-4620871a"
+    }
+  ]
+}

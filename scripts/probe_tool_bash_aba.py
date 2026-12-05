@@ -19,7 +19,8 @@ from pathlib import Path
 import cli_batch
 import dsh_export
 from p0_dsh_isolated import (
-    IMAGE, PATCH, REPO, balance, credential, docker, launch_dsh, write,
+    IMAGE, PATCH, REPO, balance, budget_log, credential, docker, launch_dsh,
+    summarize_budget, write,
 )
 
 EXPERIMENT = REPO / 'experiments/mechanism-probe-tool-bash-2026-11-23'
@@ -84,6 +85,46 @@ def _recover_arm(slot: Path, work: Path, arm: str, index: int) -> dict:
     return result
 
 
+def _start_proxy(out: Path, proxy: str, network: str, nonce: str, key: str,
+                 limit_cny: float, index: int) -> tuple[subprocess.Popen, object]:
+    """每臂一个独立代理、同一预算上限；避免 A1 先消耗共享额度让后续臂 429。"""
+    docker('run', '-d', '--name', proxy, '--network', 'bridge', '--cap-drop', 'ALL',
+           '--security-opt', 'no-new-privileges', IMAGE, 'sleep', 'infinity')
+    docker('network', 'connect', '--alias', 'budget-proxy', network, proxy)
+    docker('cp', str(REPO / 'scripts/p0_budget_proxy.mjs'), proxy + ':/control/proxy.mjs')
+    log = (out / f'proxy-launch-r{index}.log').open('w', encoding='utf-8')
+    process = subprocess.Popen(['docker', 'exec', '-i', proxy, 'node', '/control/proxy.mjs'],
+                               stdin=subprocess.PIPE, stdout=log, stderr=log,
+                               text=True, encoding='utf-8')
+    process.stdin.write(json.dumps({'key': key, 'nonce': nonce, 'limitCny': limit_cny}) + '\n')
+    process.stdin.flush()
+    process.stdin.close()
+    for _ in range(50):
+        if 'READY' in (out / f'proxy-launch-r{index}.log').read_text(encoding='utf-8'):
+            break
+        time.sleep(.1)
+    else:
+        raise ValueError('budget proxy failed to start')
+    return process, log
+
+
+def _finish_proxy(out: Path, proxy: str, process: subprocess.Popen, log, run_id: str,
+                  budgets: list[dict]) -> None:
+    """预算账按 run_id 命名且不覆盖；reserved 上界与实际折算用量分列。"""
+    try:
+        path = budget_log(out, run_id)
+        docker('cp', proxy + ':/state/budget.jsonl', str(path))
+        summary = {'run_id': run_id, 'log': str(path), **summarize_budget(path)}
+        write(out / f'budget-summary-{run_id}.json', summary)
+        budgets.append(summary)
+    except (subprocess.CalledProcessError, ValueError):
+        pass
+    finally:
+        docker('stop', '--time', '1', proxy)
+        process.wait(timeout=20)
+        log.close()
+
+
 def run(out: Path, root: Path, resume: bool = False, only: str | None = None,
         limit_cny: float = 5.0) -> None:
     if only and only not in ARMS:
@@ -97,71 +138,52 @@ def run(out: Path, root: Path, resume: bool = False, only: str | None = None,
     before = out / 'balance-before.json'
     if not before.is_file():
         write(before, balance(key))
-    nonce = secrets.token_hex(24)
     prefix = 'hev-aba-' + secrets.token_hex(5)
-    network, proxy = prefix + '-internal', prefix + '-proxy'
-    docker('network', 'create', '--internal', network)
-    docker('run', '-d', '--name', proxy, '--network', 'bridge', '--cap-drop', 'ALL',
-           '--security-opt', 'no-new-privileges', IMAGE, 'sleep', 'infinity')
-    docker('network', 'connect', '--alias', 'budget-proxy', network, proxy)
-    docker('cp', str(REPO / 'scripts/p0_budget_proxy.mjs'), proxy + ':/control/proxy.mjs')
-    proxy_log = (out / 'proxy-launch.log').open('w', encoding='utf-8')
-    process = subprocess.Popen(['docker', 'exec', '-i', proxy, 'node', '/control/proxy.mjs'],
-                               stdin=subprocess.PIPE, stdout=proxy_log, stderr=proxy_log,
-                               text=True, encoding='utf-8')
-    process.stdin.write(json.dumps({'key': key, 'nonce': nonce, 'limitCny': limit_cny}) + '\n')
-    process.stdin.flush()
-    process.stdin.close()
     arms: list[dict] = []
+    budgets: list[dict] = []
+    networks: dict[str, str] = {}
     try:
-        for _ in range(50):
-            if 'READY' in (out / 'proxy-launch.log').read_text(encoding='utf-8'):
-                break
-            time.sleep(.1)
-        else:
-            raise ValueError('budget proxy failed to start')
         for arm in arms_order:
             index = ARMS.index(arm) + 1
             slot = out / arm
-            work = root / 'mechanism-probe-tool-bash-2026-11-23' / arm / 'work'
             if (slot / 'run.json').is_file():
                 result = json.loads((slot / 'run.json').read_text(encoding='utf-8'))
             elif slot.is_dir():
-                result = _recover_arm(slot, work, arm, index)
+                result = _recover_arm(slot, root / 'mechanism-probe-tool-bash-2026-11-23'
+                                      / arm / 'work', arm, index)
             else:
-                result = _run_arm(out, root, arm, index, prefix, network, nonce, manifest)
+                network, proxy = f'{prefix}-n{index}', f'{prefix}-p{index}'
+                docker('network', 'create', '--internal', network)
+                networks[arm] = network
+                nonce = secrets.token_hex(24)
+                process, log = _start_proxy(out, proxy, network, nonce, key, limit_cny, index)
+                try:
+                    result = _run_arm(out, root, arm, index, prefix, network, nonce, manifest)
+                finally:
+                    _finish_proxy(out, proxy, process, log, f'{arm}-r{index}', budgets)
             arms.append(result)
+            # 只保留基线门：A1 未达满分说明该场本身无效。B 的得分不再决定是否发 A2，
+            # 避免用观察得分筛选样本或事后挑选结果。
             if arm == 'arm-a1' and result['score']['got'] < 7:
                 break
-            if arm == 'arm-b' and result['score']['got'] > 1:
-                break
-        merged: dict[str, dict] = {}
-        path = out / 'results.json'
-        if path.is_file():
-            for row in json.loads(path.read_text(encoding='utf-8')).get('arms', []):
-                merged[row['arm']] = row
-        for row in arms:
-            merged[row['arm']] = row
-        write(out / 'results.json', {'status': 'executed_pending_human_review', 'budget_limit_cny': limit_cny,
-                                     'arms': [merged[arm] for arm in ARMS if arm in merged]})
     finally:
-        try:
-            budget = out / 'budget.jsonl'
-            suffix = 1
-            while budget.exists():
-                suffix += 1
-                budget = out / f'budget-run{suffix}.jsonl'
-            docker('cp', proxy + ':/state/budget.jsonl', str(budget))
-        except subprocess.CalledProcessError:
-            pass
+        write(out / 'container-identities.json',
+              {'networks': networks, 'prefix': prefix, 'retained_for_audit': True})
         try:
             write(out / 'balance-after.json', balance(key))
-        finally:
-            docker('stop', '--time', '1', proxy)
-            process.wait(timeout=20)
-            proxy_log.close()
-        write(out / 'container-identities.json',
-              {'network': network, 'proxy': proxy, 'retained_for_audit': True})
+        except subprocess.CalledProcessError:
+            pass
+    merged: dict[str, dict] = {}
+    path = out / 'results.json'
+    if path.is_file():
+        for row in json.loads(path.read_text(encoding='utf-8')).get('arms', []):
+            merged[row['arm']] = row
+    for row in arms:
+        merged[row['arm']] = row
+    write(out / 'results.json', {'status': 'executed_pending_human_review',
+                                 'budget_limit_cny': limit_cny, 'budget_per_arm': True,
+                                 'budgets': budgets,
+                                 'arms': [merged[arm] for arm in ARMS if arm in merged]})
 
 
 def _run_arm(out: Path, root: Path, arm: str, index: int, prefix: str, network: str,

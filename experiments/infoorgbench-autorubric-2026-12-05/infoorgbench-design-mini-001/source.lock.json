@@ -1,0 +1,78 @@
+{
+  "schema": "pilot-archive-v1",
+  "record_type": "source_and_preparation",
+  "created_utc": "2026-12-05T13:19:54.018643+00:00",
+  "benchmark": "InfoOrgBench",
+  "benchmark_commit": "98b7dc9d6738cfaa97db97850df6fcc1ee90b988",
+  "task": "Design/mini-001",
+  "runs": [
+    {
+      "run_id": "pilot-20261205T131953Z-dsh-be89fac5",
+      "product": "dsh",
+      "model": "deepseek-flash",
+      "path": "F:\\tmp_run\\跑测题目存档\\infoorgbench-design-mini-001\\runs\\pilot-20261205T131953Z-dsh-be89fac5"
+    },
+    {
+      "run_id": "pilot-20261205T131953Z-codex-59892c68",
+      "product": "codex",
+      "model": "gpt-6-sol",
+      "path": "F:\\tmp_run\\跑测题目存档\\infoorgbench-design-mini-001\\runs\\pilot-20261205T131953Z-codex-59892c68"
+    }
+  ],
+  "prompt_sha256": "d25163feb8c5326f88a46ffe2f16be52b41227748419904ae5fa8a711a0a8738",
+  "judge_files": [
+    {
+      "path": "judge/benchmark/engine/infoorgbench.py",
+      "sha256": "8bf3334a989d5d02ae9aaed91694327b5b1a01478f5ec511ee1bd50450f8bf98"
+    },
+    {
+      "path": "judge/benchmark/engine/scoring/__init__.py",
+      "sha256": "a7a04614febea6c1ca9fd6cb810d3717ea4cb19521819a3769bb6ee3ed6d4f0c"
+    },
+    {
+      "path": "judge/benchmark/engine/scoring/record_quality.py",
+      "sha256": "35ba940dad985f0996765e4917c9e89bf82a4e7cd2aa99220c3705cb039066aa"
+    },
+    {
+      "path": "judge/benchmark/engine/scoring/results.py",
+      "sha256": "e81faf60fac79182143ec258c8af1f391ab965a2c474a52a9a9d8931bed9de19"
+    },
+    {
+      "path": "judge/benchmark/engine/scoring/structure.py",
+      "sha256": "0f8a2e4d1533a6f854ac799ff9b0a7f195c2e22dafe245d5f40db06d36d0c67a"
+    },
+    {
+      "path": "judge/benchmark/engine/vendor/native/evaluate.py",
+      "sha256": "ea625903c2d77be193473d9f119a0da2a328c55afc703b26f59357382301a663"
+    },
+    {
+      "path": "judge/benchmark/engine/vendor/native/metrics/frozen_tree_helpers.py",
+      "sha256": "a411e9754ad84e800fe443a1484cfde4861750c56197be093aa8086c78fc5e74"
+    },
+    {
+      "path": "judge/benchmark/engine/vendor/native/metrics/hierarchy_scorecard.py",
+      "sha256": "843be58ca0eb2f909190efc679a1bc8ffc0e6b791b6edacc77350854e040b5e6"
+    },
+    {
+      "path": "judge/benchmark/inputs/public/Design/mini-001.json",
+      "sha256": "87be098f4fb7e60424e019037f1e8734b0eaf0081ee7248616f3622637e4f45f"
+    },
+    {
+      "path": "judge/benchmark/inputs/reference/Design/mini-001.json",
+      "sha256": "73491638947e79eb15d7fafe891ddbd456853ddb4fc6bfc189948120fc93a377"
+    },
+    {
+      "path": "judge/benchmark/run_task.py",
+      "sha256": "9452cdf31ac74faafaf34aa38b87d5d17abad434a4e35dcba93cafe0dbb6161f"
+    },
+    {
+      "path": "judge/LICENSE",
+      "sha256": "646f8936b8ddcd14e13e578ff6857e368780b0d1a4f6066bee89211923a373e2"
+    },
+    {
+      "path": "judge/NOTICE.md",
+      "sha256": "02a08236332e8f0ef2ffc4650e865dd45857c7e6fc09530ba4886e0fef6cc0ae"
+    }
+  ],
+  "comparability": "different_models_product_configuration_observations_only"
+}

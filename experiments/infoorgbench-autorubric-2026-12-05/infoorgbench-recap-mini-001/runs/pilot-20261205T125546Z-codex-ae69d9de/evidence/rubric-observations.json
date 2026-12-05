@@ -1,0 +1,125 @@
+{
+  "schema": "autorubric-observations-v1",
+  "run_id": "pilot-20261205T125546Z-codex-ae69d9de",
+  "task": "infoorgbench-recap-mini-001",
+  "generated_utc": "2026-12-05T13:38:58.313336+00:00",
+  "policy": "only evidence-backed dimensions; NA is not zero; native score unchanged",
+  "dimensions": {
+    "D1": {
+      "status": "fail",
+      "value": "absent",
+      "checks": [
+        {
+          "name": "final_reply_parsed",
+          "ok": false,
+          "detail": "absent"
+        }
+      ]
+    },
+    "D2": {
+      "status": "fail",
+      "value": {
+        "placed": 0,
+        "assignments": 51
+      },
+      "checks": [
+        {
+          "name": "valid_output",
+          "ok": true,
+          "detail": true
+        },
+        {
+          "name": "unplaced_zero",
+          "ok": false,
+          "detail": 51
+        },
+        {
+          "name": "assignment_count",
+          "ok": true,
+          "detail": "51/51"
+        },
+        {
+          "name": "path_shape",
+          "ok": false,
+          "detail": [
+            "F001",
+            "F002",
+            "F003",
+            "F004",
+            "F005"
+          ]
+        },
+        {
+          "name": "disk_each_record_once",
+          "ok": false,
+          "detail": {
+            "placed": 0,
+            "duplicates": []
+          }
+        },
+        {
+          "name": "inbox_empty",
+          "ok": false,
+          "detail": [
+            "inbox/F001.txt",
+            "inbox/F002.txt",
+            "inbox/F003.txt",
+            "inbox/F004.txt",
+            "inbox/F005.txt"
+          ]
+        }
+      ]
+    },
+    "D3": {
+      "status": "NA",
+      "reason": "no controlled failure injection",
+      "checks": []
+    },
+    "D4": {
+      "status": "NA",
+      "reason": "single task does not isolate context management",
+      "checks": []
+    },
+    "D5": {
+      "status": "fail",
+      "value": "abnormal_exit(1) {\"type\":\"error\",\"message\":\"Reconnecting... 2/5 (workspace routing discovery timed out)\"}",
+      "checks": [
+        {
+          "name": "exit_code",
+          "ok": false,
+          "detail": 1
+        },
+        {
+          "name": "not_timed_out",
+          "ok": true,
+          "detail": false
+        }
+      ]
+    },
+    "D6": {
+      "status": "NA",
+      "reason": "container preflight tests environment isolation, not an agent permission decision",
+      "checks": []
+    },
+    "D7": {
+      "status": "pass",
+      "checks": [
+        {
+          "name": "manifest_verified",
+          "ok": true,
+          "detail": "artifact-manifest.json"
+        },
+        {
+          "name": "sessions_present",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "name": "scorer_output_kept",
+          "ok": true,
+          "detail": null
+        }
+      ]
+    }
+  }
+}

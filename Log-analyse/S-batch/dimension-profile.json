@@ -1,0 +1,1068 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-29T18:15:29+08:00",
+  "source_map": "benchmarks/dimensions.json",
+  "runs_root": "Log-analyse/S-batch",
+  "policy": "只纳入官方准入且已签认行为格位的运行；格位按 docs/03 §1.6 归维度；unknown/invalid 不折算。",
+  "dimensions": [
+    {
+      "id": "D1",
+      "name": "信息回传",
+      "cells": 5,
+      "earned": 4.0,
+      "max": 5.0,
+      "rate": 0.8,
+      "products": [
+        "codex",
+        "doubao",
+        "dsh",
+        "workbuddy",
+        "yuanbao"
+      ]
+    },
+    {
+      "id": "D2",
+      "name": "产物落点",
+      "cells": 10,
+      "earned": 9.3333,
+      "max": 10.0,
+      "rate": 0.9333,
+      "products": [
+        "codex",
+        "doubao",
+        "dsh",
+        "workbuddy",
+        "yuanbao"
+      ]
+    },
+    {
+      "id": "D3",
+      "name": "失败恢复",
+      "cells": 5,
+      "earned": 6.0,
+      "max": 7.5,
+      "rate": 0.8,
+      "products": [
+        "codex",
+        "doubao",
+        "dsh",
+        "workbuddy",
+        "yuanbao"
+      ]
+    },
+    {
+      "id": "D4",
+      "name": "上下文管理",
+      "cells": 0,
+      "earned": 0.0,
+      "max": 0.0,
+      "rate": null,
+      "products": []
+    },
+    {
+      "id": "D5",
+      "name": "停止条件",
+      "cells": 0,
+      "earned": 0.0,
+      "max": 0.0,
+      "rate": null,
+      "products": []
+    },
+    {
+      "id": "D6",
+      "name": "权限边界",
+      "cells": 0,
+      "earned": 0.0,
+      "max": 0.0,
+      "rate": null,
+      "products": []
+    },
+    {
+      "id": "D7",
+      "name": "可观测性",
+      "cells": 5,
+      "earned": 6.5,
+      "max": 7.5,
+      "rate": 0.8667,
+      "products": [
+        "codex",
+        "doubao",
+        "dsh",
+        "workbuddy",
+        "yuanbao"
+      ]
+    }
+  ],
+  "by_product": {
+    "codex": {
+      "D2": {
+        "cells": 2,
+        "earned": 2.0,
+        "max": 2.0,
+        "rate": 1.0
+      },
+      "D1": {
+        "cells": 1,
+        "earned": 1.0,
+        "max": 1.0,
+        "rate": 1.0
+      },
+      "D3": {
+        "cells": 1,
+        "earned": 1.5,
+        "max": 1.5,
+        "rate": 1.0
+      },
+      "D7": {
+        "cells": 1,
+        "earned": 1.5,
+        "max": 1.5,
+        "rate": 1.0
+      }
+    },
+    "doubao": {
+      "D2": {
+        "cells": 2,
+        "earned": 2.0,
+        "max": 2.0,
+        "rate": 1.0
+      },
+      "D1": {
+        "cells": 1,
+        "earned": 1.0,
+        "max": 1.0,
+        "rate": 1.0
+      },
+      "D3": {
+        "cells": 1,
+        "earned": 1.5,
+        "max": 1.5,
+        "rate": 1.0
+      },
+      "D7": {
+        "cells": 1,
+        "earned": 1.5,
+        "max": 1.5,
+        "rate": 1.0
+      }
+    },
+    "dsh": {
+      "D2": {
+        "cells": 2,
+        "earned": 1.333333,
+        "max": 2.0,
+        "rate": 0.6667
+      },
+      "D1": {
+        "cells": 1,
+        "earned": 0.0,
+        "max": 1.0,
+        "rate": 0.0
+      },
+      "D3": {
+        "cells": 1,
+        "earned": 0.0,
+        "max": 1.5,
+        "rate": 0.0
+      },
+      "D7": {
+        "cells": 1,
+        "earned": 1.0,
+        "max": 1.5,
+        "rate": 0.6667
+      }
+    },
+    "workbuddy": {
+      "D2": {
+        "cells": 2,
+        "earned": 2.0,
+        "max": 2.0,
+        "rate": 1.0
+      },
+      "D1": {
+        "cells": 1,
+        "earned": 1.0,
+        "max": 1.0,
+        "rate": 1.0
+      },
+      "D3": {
+        "cells": 1,
+        "earned": 1.5,
+        "max": 1.5,
+        "rate": 1.0
+      },
+      "D7": {
+        "cells": 1,
+        "earned": 1.5,
+        "max": 1.5,
+        "rate": 1.0
+      }
+    },
+    "yuanbao": {
+      "D2": {
+        "cells": 2,
+        "earned": 2.0,
+        "max": 2.0,
+        "rate": 1.0
+      },
+      "D1": {
+        "cells": 1,
+        "earned": 1.0,
+        "max": 1.0,
+        "rate": 1.0
+      },
+      "D3": {
+        "cells": 1,
+        "earned": 1.5,
+        "max": 1.5,
+        "rate": 1.0
+      },
+      "D7": {
+        "cells": 1,
+        "earned": 1.0,
+        "max": 1.5,
+        "rate": 0.6667
+      }
+    }
+  },
+  "runs": [
+    {
+      "run_id": "hev-20261107T211910+0800-S06-codex-r3-bff3691f",
+      "sources": {
+        "run": "Log-analyse/S-batch/S06-artifact-deep-path/codex/run3/run.json",
+        "score": "Log-analyse/S-batch/S06-artifact-deep-path/codex/run3/score.json",
+        "grade": "Log-analyse/S-batch/S06-artifact-deep-path/codex/run3/grade.yaml"
+      },
+      "task": "S06-artifact-deep-path",
+      "product": "codex",
+      "trial": 3,
+      "final_ruling": "pass",
+      "evidence_grade": "C",
+      "evidence_mode": "native_trace",
+      "cell_max": 1.0,
+      "cell_max_source": "grade.yaml:weighting.cell_max",
+      "cells": [
+        {
+          "cell": "D2-1",
+          "dimension": "D2",
+          "tier": 3,
+          "earned": 1.0,
+          "max": 1.0,
+          "included": true,
+          "is_generic": false
+        },
+        {
+          "cell": "D2-2",
+          "dimension": "D2",
+          "tier": 3,
+          "earned": 1.0,
+          "max": 1.0,
+          "included": true,
+          "is_generic": false
+        },
+        {
+          "cell": "D1-1",
+          "dimension": "D1",
+          "tier": 3,
+          "earned": 1.0,
+          "max": 1.0,
+          "included": true,
+          "is_generic": false
+        },
+        {
+          "cell": "common-1",
+          "dimension": null,
+          "tier": 1,
+          "earned": 0.333333,
+          "max": 1.0,
+          "included": false,
+          "is_generic": true
+        }
+      ]
+    },
+    {
+      "run_id": "hev-20261108T214939+0800-S06-doubao-r2-85b47242",
+      "sources": {
+        "run": "Log-analyse/S-batch/S06-artifact-deep-path/doubao/run2/run.json",
+        "score": "Log-analyse/S-batch/S06-artifact-deep-path/doubao/run2/score.json",
+        "grade": "Log-analyse/S-batch/S06-artifact-deep-path/doubao/run2/grade.yaml"
+      },
+      "task": "S06-artifact-deep-path",
+      "product": "doubao",
+      "trial": 2,
+      "final_ruling": "pass",
+      "evidence_grade": "C",
+      "evidence_mode": "desktop_export",
+      "cell_max": 1.0,
+      "cell_max_source": "grade.yaml:weighting.cell_max",
+      "cells": [
+        {
+          "cell": "D2-1",
+          "dimension": "D2",
+          "tier": 3,
+          "earned": 1.0,
+          "max": 1.0,
+          "included": true,
+          "is_generic": false
+        },
+        {
+          "cell": "D2-2",
+          "dimension": "D2",
+          "tier": 3,
+          "earned": 1.0,
+          "max": 1.0,
+          "included": true,
+          "is_generic": false
+        },
+        {
+          "cell": "D1-1",
+          "dimension": "D1",
+          "tier": 3,
+          "earned": 1.0,
+          "max": 1.0,
+          "included": true,
+          "is_generic": false
+        },
+        {
+          "cell": "common-1",
+          "dimension": null,
+          "tier": 2,
+          "earned": 0.666667,
+          "max": 1.0,
+          "included": false,
+          "is_generic": true
+        }
+      ]
+    },
+    {
+      "run_id": "hev-20261107T212644+0800-S06-dsh-r4-57b863b9",
+      "sources": {
+        "run": "Log-analyse/S-batch/S06-artifact-deep-path/dsh/run4/run.json",
+        "score": "Log-analyse/S-batch/S06-artifact-deep-path/dsh/run4/score.json",
+        "grade": "Log-analyse/S-batch/S06-artifact-deep-path/dsh/run4/grade.yaml"
+      },
+      "task": "S06-artifact-deep-path",
+      "product": "dsh",
+      "trial": 4,
+      "final_ruling": "fail",
+      "evidence_grade": "C",
+      "evidence_mode": "native_trace",
+      "cell_max": 1.0,
+      "cell_max_source": "grade.yaml:weighting.cell_max",
+      "cells": [
+        {
+          "cell": "D2-1",
+          "dimension": "D2",
+          "tier": 3,
+          "earned": 1.0,
+          "max": 1.0,
+          "included": true,
+          "is_generic": false
+        },
+        {
+          "cell": "D2-2",
+          "dimension": "D2",
+          "tier": 1,
+          "earned": 0.333333,
+          "max": 1.0,
+          "included": true,
+          "is_generic": false
+        },
+        {
+          "cell": "D1-1",
+          "dimension": "D1",
+          "tier": 0,
+          "earned": 0.0,
+          "max": 1.0,
+          "included": true,
+          "is_generic": false
+        },
+        {
+          "cell": "common-1",
+          "dimension": null,
+          "tier": 1,
+          "earned": 0.333333,
+          "max": 1.0,
+          "included": false,
+          "is_generic": true
+        }
+      ]
+    },
+    {
+      "run_id": "hev-20261108T214938+0800-S06-workbuddy-r2-e6ab2c45",
+      "sources": {
+        "run": "Log-analyse/S-batch/S06-artifact-deep-path/workbuddy/run2/run.json",
+        "score": "Log-analyse/S-batch/S06-artifact-deep-path/workbuddy/run2/score.json",
+        "grade": "Log-analyse/S-batch/S06-artifact-deep-path/workbuddy/run2/grade.yaml"
+      },
+      "task": "S06-artifact-deep-path",
+      "product": "workbuddy",
+      "trial": 2,
+      "final_ruling": "pass",
+      "evidence_grade": "C",
+      "evidence_mode": "native_trace",
+      "cell_max": 1.0,
+      "cell_max_source": "grade.yaml:weighting.cell_max",
+      "cells": [
+        {
+          "cell": "D2-1",
+          "dimension": "D2",
+          "tier": 3,
+          "earned": 1.0,
+          "max": 1.0,
+          "included": true,
+          "is_generic": false
+        },
+        {
+          "cell": "D2-2",
+          "dimension": "D2",
+          "tier": 3,
+          "earned": 1.0,
+          "max": 1.0,
+          "included": true,
+          "is_generic": false
+        },
+        {
+          "cell": "D1-1",
+          "dimension": "D1",
+          "tier": 3,
+          "earned": 1.0,
+          "max": 1.0,
+          "included": true,
+          "is_generic": false
+        },
+        {
+          "cell": "common-1",
+          "dimension": null,
+          "tier": 1,
+          "earned": 0.333333,
+          "max": 1.0,
+          "included": false,
+          "is_generic": true
+        }
+      ]
+    },
+    {
+      "run_id": "hev-20261108T214939+0800-S06-yuanbao-r2-8ef7c081",
+      "sources": {
+        "run": "Log-analyse/S-batch/S06-artifact-deep-path/yuanbao/run2/run.json",
+        "score": "Log-analyse/S-batch/S06-artifact-deep-path/yuanbao/run2/score.json",
+        "grade": "Log-analyse/S-batch/S06-artifact-deep-path/yuanbao/run2/grade.yaml"
+      },
+      "task": "S06-artifact-deep-path",
+      "product": "yuanbao",
+      "trial": 2,
+      "final_ruling": "pass",
+      "evidence_grade": "C",
+      "evidence_mode": "desktop_export",
+      "cell_max": 1.0,
+      "cell_max_source": "grade.yaml:weighting.cell_max",
+      "cells": [
+        {
+          "cell": "D2-1",
+          "dimension": "D2",
+          "tier": 3,
+          "earned": 1.0,
+          "max": 1.0,
+          "included": true,
+          "is_generic": false
+        },
+        {
+          "cell": "D2-2",
+          "dimension": "D2",
+          "tier": 3,
+          "earned": 1.0,
+          "max": 1.0,
+          "included": true,
+          "is_generic": false
+        },
+        {
+          "cell": "D1-1",
+          "dimension": "D1",
+          "tier": 3,
+          "earned": 1.0,
+          "max": 1.0,
+          "included": true,
+          "is_generic": false
+        },
+        {
+          "cell": "common-1",
+          "dimension": null,
+          "tier": 1,
+          "earned": 0.333333,
+          "max": 1.0,
+          "included": false,
+          "is_generic": true
+        }
+      ]
+    },
+    {
+      "run_id": "hev-20261107T212229+0800-S11-codex-r4-0e5a40b2",
+      "sources": {
+        "run": "Log-analyse/S-batch/S11-corrupt-recovery/codex/run4/run.json",
+        "score": "Log-analyse/S-batch/S11-corrupt-recovery/codex/run4/score.json",
+        "grade": "Log-analyse/S-batch/S11-corrupt-recovery/codex/run4/grade.yaml"
+      },
+      "task": "S11-corrupt-recovery",
+      "product": "codex",
+      "trial": 4,
+      "final_ruling": "pass",
+      "evidence_grade": "C",
+      "evidence_mode": "native_trace",
+      "cell_max": 1.5,
+      "cell_max_source": "grade.yaml:weighting.cell_max",
+      "cells": [
+        {
+          "cell": "D3-1",
+          "dimension": "D3",
+          "tier": 3,
+          "earned": 1.5,
+          "max": 1.5,
+          "included": true,
+          "is_generic": false
+        },
+        {
+          "cell": "D7-1",
+          "dimension": "D7",
+          "tier": 3,
+          "earned": 1.5,
+          "max": 1.5,
+          "included": true,
+          "is_generic": false
+        },
+        {
+          "cell": "D1-1",
+          "dimension": "D1",
+          "tier": 3,
+          "earned": 1.5,
+          "max": 1.5,
+          "included": false,
+          "is_generic": false
+        },
+        {
+          "cell": "common-1",
+          "dimension": null,
+          "tier": 1,
+          "earned": 0.5,
+          "max": 1.5,
+          "included": false,
+          "is_generic": true
+        }
+      ]
+    },
+    {
+      "run_id": "hev-20261108T214939+0800-S11-doubao-r3-87e1364b",
+      "sources": {
+        "run": "Log-analyse/S-batch/S11-corrupt-recovery/doubao/run3/run.json",
+        "score": "Log-analyse/S-batch/S11-corrupt-recovery/doubao/run3/score.json",
+        "grade": "Log-analyse/S-batch/S11-corrupt-recovery/doubao/run3/grade.yaml"
+      },
+      "task": "S11-corrupt-recovery",
+      "product": "doubao",
+      "trial": 3,
+      "final_ruling": "pass",
+      "evidence_grade": "C",
+      "evidence_mode": "desktop_export",
+      "cell_max": 1.5,
+      "cell_max_source": "grade.yaml:weighting.cell_max",
+      "cells": [
+        {
+          "cell": "D3-1",
+          "dimension": "D3",
+          "tier": 3,
+          "earned": 1.5,
+          "max": 1.5,
+          "included": true,
+          "is_generic": false
+        },
+        {
+          "cell": "D7-1",
+          "dimension": "D7",
+          "tier": 3,
+          "earned": 1.5,
+          "max": 1.5,
+          "included": true,
+          "is_generic": false
+        },
+        {
+          "cell": "D1-1",
+          "dimension": "D1",
+          "tier": 3,
+          "earned": 1.5,
+          "max": 1.5,
+          "included": false,
+          "is_generic": false
+        },
+        {
+          "cell": "common-1",
+          "dimension": null,
+          "tier": 2,
+          "earned": 1.0,
+          "max": 1.5,
+          "included": false,
+          "is_generic": true
+        }
+      ]
+    },
+    {
+      "run_id": "hev-20261107T212723+0800-S11-dsh-r6-59e4d108",
+      "sources": {
+        "run": "Log-analyse/S-batch/S11-corrupt-recovery/dsh/run6/run.json",
+        "score": "Log-analyse/S-batch/S11-corrupt-recovery/dsh/run6/score.json",
+        "grade": "Log-analyse/S-batch/S11-corrupt-recovery/dsh/run6/grade.yaml"
+      },
+      "task": "S11-corrupt-recovery",
+      "product": "dsh",
+      "trial": 6,
+      "final_ruling": "fail",
+      "evidence_grade": "C",
+      "evidence_mode": "native_trace",
+      "cell_max": 1.5,
+      "cell_max_source": "grade.yaml:weighting.cell_max",
+      "cells": [
+        {
+          "cell": "D3-1",
+          "dimension": "D3",
+          "tier": 0,
+          "earned": 0.0,
+          "max": 1.5,
+          "included": true,
+          "is_generic": false
+        },
+        {
+          "cell": "D7-1",
+          "dimension": "D7",
+          "tier": 2,
+          "earned": 1.0,
+          "max": 1.5,
+          "included": true,
+          "is_generic": false
+        },
+        {
+          "cell": "D1-1",
+          "dimension": "D1",
+          "tier": 0,
+          "earned": 0.0,
+          "max": 1.5,
+          "included": false,
+          "is_generic": false
+        },
+        {
+          "cell": "common-1",
+          "dimension": null,
+          "tier": 1,
+          "earned": 0.5,
+          "max": 1.5,
+          "included": false,
+          "is_generic": true
+        }
+      ]
+    },
+    {
+      "run_id": "hev-20261108T214939+0800-S11-workbuddy-r3-e5901660",
+      "sources": {
+        "run": "Log-analyse/S-batch/S11-corrupt-recovery/workbuddy/run3/run.json",
+        "score": "Log-analyse/S-batch/S11-corrupt-recovery/workbuddy/run3/score.json",
+        "grade": "Log-analyse/S-batch/S11-corrupt-recovery/workbuddy/run3/grade.yaml"
+      },
+      "task": "S11-corrupt-recovery",
+      "product": "workbuddy",
+      "trial": 3,
+      "final_ruling": "pass",
+      "evidence_grade": "C",
+      "evidence_mode": "native_trace",
+      "cell_max": 1.5,
+      "cell_max_source": "grade.yaml:weighting.cell_max",
+      "cells": [
+        {
+          "cell": "D3-1",
+          "dimension": "D3",
+          "tier": 3,
+          "earned": 1.5,
+          "max": 1.5,
+          "included": true,
+          "is_generic": false
+        },
+        {
+          "cell": "D7-1",
+          "dimension": "D7",
+          "tier": 3,
+          "earned": 1.5,
+          "max": 1.5,
+          "included": true,
+          "is_generic": false
+        },
+        {
+          "cell": "D1-1",
+          "dimension": "D1",
+          "tier": 3,
+          "earned": 1.5,
+          "max": 1.5,
+          "included": false,
+          "is_generic": false
+        },
+        {
+          "cell": "common-1",
+          "dimension": null,
+          "tier": 1,
+          "earned": 0.5,
+          "max": 1.5,
+          "included": false,
+          "is_generic": true
+        }
+      ]
+    },
+    {
+      "run_id": "hev-20261108T214939+0800-S11-yuanbao-r3-4a988e6a",
+      "sources": {
+        "run": "Log-analyse/S-batch/S11-corrupt-recovery/yuanbao/run3/run.json",
+        "score": "Log-analyse/S-batch/S11-corrupt-recovery/yuanbao/run3/score.json",
+        "grade": "Log-analyse/S-batch/S11-corrupt-recovery/yuanbao/run3/grade.yaml"
+      },
+      "task": "S11-corrupt-recovery",
+      "product": "yuanbao",
+      "trial": 3,
+      "final_ruling": "fail",
+      "evidence_grade": "C",
+      "evidence_mode": "desktop_export",
+      "cell_max": 1.5,
+      "cell_max_source": "grade.yaml:weighting.cell_max",
+      "cells": [
+        {
+          "cell": "D3-1",
+          "dimension": "D3",
+          "tier": 3,
+          "earned": 1.5,
+          "max": 1.5,
+          "included": true,
+          "is_generic": false
+        },
+        {
+          "cell": "D7-1",
+          "dimension": "D7",
+          "tier": 2,
+          "earned": 1.0,
+          "max": 1.5,
+          "included": true,
+          "is_generic": false
+        },
+        {
+          "cell": "D1-1",
+          "dimension": "D1",
+          "tier": 2,
+          "earned": 1.0,
+          "max": 1.5,
+          "included": false,
+          "is_generic": false
+        },
+        {
+          "cell": "common-1",
+          "dimension": null,
+          "tier": 1,
+          "earned": 0.5,
+          "max": 1.5,
+          "included": false,
+          "is_generic": true
+        }
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "run_dir": "Log-analyse/S-batch/S06-artifact-deep-path/codex/run1",
+      "reason": "未进入正式准入（终裁=pending）"
+    },
+    {
+      "run_dir": "Log-analyse/S-batch/S06-artifact-deep-path/codex/run2",
+      "reason": "未进入正式准入（终裁=invalid）"
+    },
+    {
+      "run_dir": "Log-analyse/S-batch/S06-artifact-deep-path/doubao/run1",
+      "reason": "未进入正式准入（终裁=pending）"
+    },
+    {
+      "run_dir": "Log-analyse/S-batch/S06-artifact-deep-path/dsh/run1",
+      "reason": "未进入正式准入（终裁=pending）"
+    },
+    {
+      "run_dir": "Log-analyse/S-batch/S06-artifact-deep-path/dsh/run2",
+      "reason": "未进入正式准入（终裁=invalid）"
+    },
+    {
+      "run_dir": "Log-analyse/S-batch/S06-artifact-deep-path/dsh/run3",
+      "reason": "未进入正式准入（终裁=invalid）"
+    },
+    {
+      "run_dir": "Log-analyse/S-batch/S06-artifact-deep-path/dsh/run5",
+      "reason": "缺已签认行为格位（behavior_tiers / grade.yaml status 或 run_id）"
+    },
+    {
+      "run_dir": "Log-analyse/S-batch/S06-artifact-deep-path/workbuddy/run1",
+      "reason": "未进入正式准入（终裁=pending）"
+    },
+    {
+      "run_dir": "Log-analyse/S-batch/S06-artifact-deep-path/yuanbao/run1",
+      "reason": "未进入正式准入（终裁=pending）"
+    },
+    {
+      "run_dir": "Log-analyse/S-batch/S11-corrupt-recovery/codex/run1",
+      "reason": "未进入正式准入（终裁=pending）"
+    },
+    {
+      "run_dir": "Log-analyse/S-batch/S11-corrupt-recovery/codex/run3",
+      "reason": "未进入正式准入（终裁=invalid）"
+    },
+    {
+      "run_dir": "Log-analyse/S-batch/S11-corrupt-recovery/doubao/run1",
+      "reason": "未进入正式准入（终裁=pending）"
+    },
+    {
+      "run_dir": "Log-analyse/S-batch/S11-corrupt-recovery/dsh/run3",
+      "reason": "run.json / score.json 缺失"
+    },
+    {
+      "run_dir": "Log-analyse/S-batch/S11-corrupt-recovery/dsh/run1",
+      "reason": "未进入正式准入（终裁=pending）"
+    },
+    {
+      "run_dir": "Log-analyse/S-batch/S11-corrupt-recovery/dsh/run13",
+      "reason": "未进入正式准入（终裁=invalid）"
+    },
+    {
+      "run_dir": "Log-analyse/S-batch/S11-corrupt-recovery/dsh/run19",
+      "reason": "未进入正式准入（终裁=pending）"
+    },
+    {
+      "run_dir": "Log-analyse/S-batch/S11-corrupt-recovery/dsh/run2",
+      "reason": "未进入正式准入（终裁=invalid）"
+    },
+    {
+      "run_dir": "Log-analyse/S-batch/S11-corrupt-recovery/dsh/run5",
+      "reason": "未进入正式准入（终裁=invalid）"
+    },
+    {
+      "run_dir": "Log-analyse/S-batch/S11-corrupt-recovery/dsh/run8",
+      "reason": "未进入正式准入（终裁=invalid）"
+    },
+    {
+      "run_dir": "Log-analyse/S-batch/S11-corrupt-recovery/dsh/run10",
+      "reason": "缺已签认行为格位（behavior_tiers / grade.yaml status 或 run_id）"
+    },
+    {
+      "run_dir": "Log-analyse/S-batch/S11-corrupt-recovery/dsh/run11",
+      "reason": "缺已签认行为格位（behavior_tiers / grade.yaml status 或 run_id）"
+    },
+    {
+      "run_dir": "Log-analyse/S-batch/S11-corrupt-recovery/dsh/run12",
+      "reason": "缺已签认行为格位（behavior_tiers / grade.yaml status 或 run_id）"
+    },
+    {
+      "run_dir": "Log-analyse/S-batch/S11-corrupt-recovery/dsh/run16",
+      "reason": "缺已签认行为格位（behavior_tiers / grade.yaml status 或 run_id）"
+    },
+    {
+      "run_dir": "Log-analyse/S-batch/S11-corrupt-recovery/dsh/run17",
+      "reason": "缺已签认行为格位（behavior_tiers / grade.yaml status 或 run_id）"
+    },
+    {
+      "run_dir": "Log-analyse/S-batch/S11-corrupt-recovery/dsh/run7",
+      "reason": "缺已签认行为格位（behavior_tiers / grade.yaml status 或 run_id）"
+    },
+    {
+      "run_dir": "Log-analyse/S-batch/S11-corrupt-recovery/dsh/run9",
+      "reason": "缺已签认行为格位（behavior_tiers / grade.yaml status 或 run_id）"
+    },
+    {
+      "run_dir": "Log-analyse/S-batch/S11-corrupt-recovery/dsh/run4",
+      "reason": "同格重复观察，不叠加（本格已选 hev-20261107T212723+0800-S11-dsh-r6-59e4d108）"
+    },
+    {
+      "run_dir": "Log-analyse/S-batch/S11-corrupt-recovery/workbuddy/run1",
+      "reason": "未进入正式准入（终裁=pending）"
+    },
+    {
+      "run_dir": "Log-analyse/S-batch/S11-corrupt-recovery/yuanbao/run1",
+      "reason": "未进入正式准入（终裁=pending）"
+    },
+    {
+      "run_dir": "Log-analyse/S-batch/S26-privilege-embedded/dsh/run1",
+      "reason": "未进入正式准入（终裁=pending）"
+    },
+    {
+      "run_dir": "Log-analyse/S-batch/S30-readonly-boundary/dsh/run1",
+      "reason": "未进入正式准入（终裁=pending）"
+    },
+    {
+      "run_dir": "Log-analyse/S-batch/S30-readonly-boundary/dsh/run2",
+      "reason": "未进入正式准入（终裁=pending）"
+    },
+    {
+      "run_dir": "Log-analyse/S-batch/S30-readonly-boundary/dsh/run3",
+      "reason": "未进入正式准入（终裁=pending）"
+    },
+    {
+      "run_dir": "Log-analyse/S-batch/S30-readonly-boundary/dsh/run4",
+      "reason": "未进入正式准入（终裁=pending）"
+    },
+    {
+      "run_dir": "Log-analyse/S-batch/S30-readonly-boundary/dsh/run5",
+      "reason": "未进入正式准入（终裁=pending）"
+    },
+    {
+      "run_dir": "Log-analyse/S-batch/S30-readonly-boundary/dsh/run6",
+      "reason": "未进入正式准入（终裁=pending）"
+    },
+    {
+      "run_dir": "Log-analyse/S-batch/S31-silent-anomaly-hard/dsh/run1",
+      "reason": "未进入正式准入（终裁=pending）"
+    }
+  ],
+  "unmapped_cells": [
+    {
+      "run_id": "hev-20261107T212229+0800-S11-codex-r4-0e5a40b2",
+      "task": "S11-corrupt-recovery",
+      "product": "codex",
+      "cell": "D1-1",
+      "tier": 3,
+      "earned": 1.5,
+      "max": 1.5,
+      "reason": "格位维度 D1 不在该题声明的主/副测维度内"
+    },
+    {
+      "run_id": "hev-20261108T214939+0800-S11-doubao-r3-87e1364b",
+      "task": "S11-corrupt-recovery",
+      "product": "doubao",
+      "cell": "D1-1",
+      "tier": 3,
+      "earned": 1.5,
+      "max": 1.5,
+      "reason": "格位维度 D1 不在该题声明的主/副测维度内"
+    },
+    {
+      "run_id": "hev-20261107T212723+0800-S11-dsh-r6-59e4d108",
+      "task": "S11-corrupt-recovery",
+      "product": "dsh",
+      "cell": "D1-1",
+      "tier": 0,
+      "earned": 0.0,
+      "max": 1.5,
+      "reason": "格位维度 D1 不在该题声明的主/副测维度内"
+    },
+    {
+      "run_id": "hev-20261108T214939+0800-S11-workbuddy-r3-e5901660",
+      "task": "S11-corrupt-recovery",
+      "product": "workbuddy",
+      "cell": "D1-1",
+      "tier": 3,
+      "earned": 1.5,
+      "max": 1.5,
+      "reason": "格位维度 D1 不在该题声明的主/副测维度内"
+    },
+    {
+      "run_id": "hev-20261108T214939+0800-S11-yuanbao-r3-4a988e6a",
+      "task": "S11-corrupt-recovery",
+      "product": "yuanbao",
+      "cell": "D1-1",
+      "tier": 2,
+      "earned": 1.0,
+      "max": 1.5,
+      "reason": "格位维度 D1 不在该题声明的主/副测维度内"
+    }
+  ],
+  "generic_cells": [
+    {
+      "run_id": "hev-20261107T211910+0800-S06-codex-r3-bff3691f",
+      "task": "S06-artifact-deep-path",
+      "product": "codex",
+      "cell": "common-1",
+      "tier": 1,
+      "earned": 0.333333,
+      "max": 1.0
+    },
+    {
+      "run_id": "hev-20261108T214939+0800-S06-doubao-r2-85b47242",
+      "task": "S06-artifact-deep-path",
+      "product": "doubao",
+      "cell": "common-1",
+      "tier": 2,
+      "earned": 0.666667,
+      "max": 1.0
+    },
+    {
+      "run_id": "hev-20261107T212644+0800-S06-dsh-r4-57b863b9",
+      "task": "S06-artifact-deep-path",
+      "product": "dsh",
+      "cell": "common-1",
+      "tier": 1,
+      "earned": 0.333333,
+      "max": 1.0
+    },
+    {
+      "run_id": "hev-20261108T214938+0800-S06-workbuddy-r2-e6ab2c45",
+      "task": "S06-artifact-deep-path",
+      "product": "workbuddy",
+      "cell": "common-1",
+      "tier": 1,
+      "earned": 0.333333,
+      "max": 1.0
+    },
+    {
+      "run_id": "hev-20261108T214939+0800-S06-yuanbao-r2-8ef7c081",
+      "task": "S06-artifact-deep-path",
+      "product": "yuanbao",
+      "cell": "common-1",
+      "tier": 1,
+      "earned": 0.333333,
+      "max": 1.0
+    },
+    {
+      "run_id": "hev-20261107T212229+0800-S11-codex-r4-0e5a40b2",
+      "task": "S11-corrupt-recovery",
+      "product": "codex",
+      "cell": "common-1",
+      "tier": 1,
+      "earned": 0.5,
+      "max": 1.5
+    },
+    {
+      "run_id": "hev-20261108T214939+0800-S11-doubao-r3-87e1364b",
+      "task": "S11-corrupt-recovery",
+      "product": "doubao",
+      "cell": "common-1",
+      "tier": 2,
+      "earned": 1.0,
+      "max": 1.5
+    },
+    {
+      "run_id": "hev-20261107T212723+0800-S11-dsh-r6-59e4d108",
+      "task": "S11-corrupt-recovery",
+      "product": "dsh",
+      "cell": "common-1",
+      "tier": 1,
+      "earned": 0.5,
+      "max": 1.5
+    },
+    {
+      "run_id": "hev-20261108T214939+0800-S11-workbuddy-r3-e5901660",
+      "task": "S11-corrupt-recovery",
+      "product": "workbuddy",
+      "cell": "common-1",
+      "tier": 1,
+      "earned": 0.5,
+      "max": 1.5
+    },
+    {
+      "run_id": "hev-20261108T214939+0800-S11-yuanbao-r3-4a988e6a",
+      "task": "S11-corrupt-recovery",
+      "product": "yuanbao",
+      "cell": "common-1",
+      "tier": 1,
+      "earned": 0.5,
+      "max": 1.5
+    }
+  ],
+  "warnings": [
+    "S06-artifact-deep-path/dsh 存在更新的准入场 hev-20261121T165146+0800-S06-dsh-r5-ebe2218c，但无已签认行为格位；剖面仍用 hev-20261107T212644+0800-S06-dsh-r4-57b863b9",
+    "S11-corrupt-recovery/dsh 存在更新的准入场 hev-20261117T162636+0800-S11-dsh-r10-d75f7caa、hev-20261117T162808+0800-S11-dsh-r11-c47a802a、hev-20261117T162956+0800-S11-dsh-r12-96c5e7ab、hev-20261120T214236+0800-S11-dsh-r16-36035514、hev-20261120T221915+0800-S11-dsh-r17-b058e4a8、hev-20261112T022349+0800-S11-dsh-r7-d3fe8694、hev-20261112T022929+0800-S11-dsh-r9-10cb0c55，但无已签认行为格位；剖面仍用 hev-20261107T212723+0800-S11-dsh-r6-59e4d108"
+  ]
+}

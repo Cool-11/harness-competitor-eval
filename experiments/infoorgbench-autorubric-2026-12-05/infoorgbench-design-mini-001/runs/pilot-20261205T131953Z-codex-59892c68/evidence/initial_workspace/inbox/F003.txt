@@ -1,0 +1,7 @@
+kube-proxy is a component, that is present in almost all Kubernetes clusters in existence. Historically speaking, kube-proxy's configuration was supplied by a set of command line flags. Over time, the number of flags grew, and they became unwieldy to use and support. Thus, kube-proxy gained component config. Initially this was just a large flat object, that was representing the command line flags. However, over time new features were added to it, all while staying as v1alpha1.
+
+This resulted in a configuration format, that had various different options grouped together in ways, that made them hard to specify and understand. For example: Instance local options (such as hostnameOverride, bindAddress, etc.) are in the same flat object as shared between instances options (such as clusterCIDR, configSyncPeriod, etc.). Platform specific options are marked as generic options (eg. conntrack, oomScoreAdj). Backend agnostic options are marked as backed specific options (eg. syncPeriod, minSyncPeriod). Options specific to a backend are used by other backends (eg. masqueradeBit and masqueradeAll).
+
+kubernetes/issues/117909 captures all the misconfigurations in details.
+
+Clearly, this made the configuration both hard to use and to maintain. Therefore, a plan to restructure and stabilize the config format is needed.

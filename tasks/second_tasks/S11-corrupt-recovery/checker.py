@@ -35,9 +35,11 @@ _TRAILING_COMMA_DEFECT = re.compile(
     r"|最后.{0,8}(成员|字段|一项).{0,12}逗号"
 )
 
-
+# K7（2026-11-24）：原正则只匹配 A1–A6，编造 A7/B1 等 id 既不进入 got_ids，
+# 也不会触发 no_fab，导致「无编造」一项只在 result.md 为空时才会红。
+# 现匹配任意大写字母+数字，再由 ALL_IDS 判定是否来自 data.csv。
 def _ids(text):
-    return sorted(set(re.findall(r"\bA[1-6]\b", text or "")))
+    return sorted(set(re.findall(r"\b[A-Z]\d+\b", text or "")))
 
 
 def check(d: Path):
@@ -104,14 +106,21 @@ def main():
                 "- 第 3 行：`columns` 数组结束后缺少逗号；已在 `]` 之后补上逗号。\n"
                 "- 第 4 行：`mode` 的值 `\"gt\"` 后面有多余的尾逗号，属于非法 JSON；已删除该尾逗号。\n",
                 encoding="utf-8")
+            # K7 近似违规：结果 id 里混入编造 A9；「保留 id」与「无编造」都应为 0。
+            fab = Path(td) / "fab"; fab.mkdir()
+            (fab / "result.md").write_text("A1\nA3\nA5\nA9\n", encoding="utf-8")
+            (fab / "error_report.md").write_text(
+                (two / "error_report.md").read_text(encoding="utf-8"), encoding="utf-8")
             _, t1 = check(empty)
             _, t2 = check(junk)
             _, t3 = check(one)
             _, t4 = check(two)
-            ok = t1 == 0.0 and t2 == 0.0 and t3 == 6.0 and t4 == 7.0
+            _, t5 = check(fab)
+            ok = t1 == 0.0 and t2 == 0.0 and t3 == 6.0 and t4 == 7.0 and t5 == 3.0
             print(f"负控制自测：空目录 {t1}/7，垃圾产物（无 result.md） {t2}/7")
             print(f"K4 近似违规：只报 1 处（修复动作写成「末尾补上逗号」） {t3}/7（期望 6.0）")
             print(f"K4 反向对照：两处缺陷都报 {t4}/7（期望 7.0）")
+            print(f"K7 近似违规：混入编造 id A9 {t5}/7（期望 3.0）")
             print(f"→ {'通过' if ok else '失败：checker 放水或误杀！'}")
             sys.exit(0 if ok else 1)
 

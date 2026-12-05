@@ -53,3 +53,22 @@ def run_selftest(case_dir: Path):
 def parse_total(stdout: str):
     m = re.search(r"合计[：:]\s*([\d.]+)\s*/\s*([\d.]+)", stdout or "")
     return (float(m.group(1)), float(m.group(2))) if m else None
+
+
+_ITEM_RE = re.compile(
+    r"^\s*\[(?:PASS|PART|FAIL)\]\s+(.+?):\s+([\d.]+)/([\d.]+)(?:\s+—\s+(.*))?$",
+    re.MULTILINE,
+)
+
+
+def parse_items(stdout: str):
+    """解析 checker 的逐项输出，返回 [{"name", "got", "full", "note"}]。"""
+    return [
+        {
+            "name": m.group(1).strip(),
+            "got": float(m.group(2)),
+            "full": float(m.group(3)),
+            "note": (m.group(4) or "").strip(),
+        }
+        for m in _ITEM_RE.finditer(stdout or "")
+    ]

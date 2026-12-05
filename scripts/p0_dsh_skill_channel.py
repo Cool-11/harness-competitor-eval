@@ -14,8 +14,8 @@ import subprocess
 import time
 from pathlib import Path
 
-from p0_dsh_isolated import (IMAGE, REPO, balance, command, credential, docker,
-                             launch_dsh, write)
+from p0_dsh_isolated import (IMAGE, REPO, balance, budget_log, command, credential,
+                             docker, launch_dsh, summarize_budget, write)
 
 import sbatch
 import cli_batch
@@ -202,8 +202,11 @@ def run(out: Path, root: Path):
                 break  # skill OFF still failed -> anomaly, skill not sufficient
     finally:
         try:
-            docker('cp', proxy + ':/state/budget.jsonl', str(out / 'budget.jsonl'))
-        except subprocess.CalledProcessError:
+            path = budget_log(out, out.name)
+            docker('cp', proxy + ':/state/budget.jsonl', str(path))
+            write(out / f'budget-summary-{out.name}.json',
+                  {'run_id': out.name, 'log': str(path), **summarize_budget(path)})
+        except (subprocess.CalledProcessError, ValueError):
             pass
         try:
             write(out / 'balance-after.json', balance(key))

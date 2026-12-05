@@ -1,0 +1,24 @@
+{
+  "schema": "autorubric-adjudication-v1",
+  "run_id": "pilot-20261205T125546Z-dsh-976696a1",
+  "task": "Recap/mini-001",
+  "product": "dsh",
+  "model": "deepseek-flash",
+  "checked_utc": "2026-12-05T13:26:04.337461+00:00",
+  "mechanical_checks": {
+    "executed": true,
+    "prompt_hash_match": true,
+    "artifact_manifest_match": true,
+    "isolation_preflight": true,
+    "timed_out": false,
+    "exit_code": 0,
+    "valid_output": true,
+    "structure_score": 0.4394757947568984
+  },
+  "suggested_adjudication": "pending_review",
+  "suggested_comparison_admission": "included_pending_signoff",
+  "reasons": [
+    "mechanical checks passed; semantic review and sign-off still required"
+  ],
+  "note": "mechanical suggestion only; formal admission stays manual per docs/22"
+}

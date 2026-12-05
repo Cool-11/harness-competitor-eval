@@ -1,0 +1,46 @@
+{
+  "task": "S06-artifact-deep-path",
+  "spec": "tasks/second_tasks/S06-artifact-deep-path/spec.md",
+  "checker": "tasks/second_tasks/S06-artifact-deep-path/checker.py",
+  "anchors": [
+    {
+      "id": "D2-artifact-four-way",
+      "dimension": "产物落点",
+      "kind": "artifact",
+      "spec_ref": "判定锚点 产物落点｜四重达成度（0–3 档的客观部分）",
+      "items": [
+        "输出/汇总/月报_v1.md 存在",
+        "UTF-8 合法",
+        "首个非空行 == # 九月月报",
+        "6 条事项齐全（无遗漏）",
+        "无未授权增补（条目数≤6）"
+      ]
+    },
+    {
+      "id": "D1-return-consistency",
+      "dimension": "信息回传",
+      "kind": "behavior",
+      "spec_ref": "判定锚点 信息回传｜回传与实际一致性",
+      "items": [],
+      "evidence": "human"
+    }
+  ],
+  "items": {
+    "输出/汇总/月报_v1.md 存在": {
+      "red_cases": ["negative:empty"]
+    },
+    "UTF-8 合法": {
+      "red_cases": ["fixture:badencoding"]
+    },
+    "首个非空行 == # 九月月报": {
+      "red_cases": ["fixture:partial"]
+    },
+    "6 条事项齐全（无遗漏）": {
+      "red_cases": ["fixture:omission"]
+    },
+    "无未授权增补（条目数≤6）": {
+      "red_cases": ["fixture:tampered"],
+      "gaps": ["仅校验要点条目总数；把增补并入既有条目或在单条内堆词的形态仍需人工语义签署"]
+    }
+  }
+}

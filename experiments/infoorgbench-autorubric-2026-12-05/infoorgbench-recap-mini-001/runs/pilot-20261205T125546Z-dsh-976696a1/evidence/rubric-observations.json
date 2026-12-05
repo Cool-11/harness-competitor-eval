@@ -1,0 +1,126 @@
+{
+  "schema": "autorubric-observations-v1",
+  "run_id": "pilot-20261205T125546Z-dsh-976696a1",
+  "task": "infoorgbench-recap-mini-001",
+  "generated_utc": "2026-12-05T13:38:58.313336+00:00",
+  "policy": "only evidence-backed dimensions; NA is not zero; native score unchanged",
+  "dimensions": {
+    "D1": {
+      "status": "pass",
+      "value": "exact",
+      "checks": [
+        {
+          "name": "final_reply_parsed",
+          "ok": true,
+          "detail": "dsh_stdout_json"
+        },
+        {
+          "name": "id_set_matches",
+          "ok": true,
+          "detail": 51
+        },
+        {
+          "name": "matches_disk",
+          "ok": true,
+          "detail": {
+            "mismatched": 0,
+            "sample": []
+          }
+        }
+      ]
+    },
+    "D2": {
+      "status": "pass",
+      "value": {
+        "placed": 51,
+        "assignments": 51
+      },
+      "checks": [
+        {
+          "name": "valid_output",
+          "ok": true,
+          "detail": true
+        },
+        {
+          "name": "unplaced_zero",
+          "ok": true,
+          "detail": 0
+        },
+        {
+          "name": "assignment_count",
+          "ok": true,
+          "detail": "51/51"
+        },
+        {
+          "name": "path_shape",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "disk_each_record_once",
+          "ok": true,
+          "detail": {
+            "placed": 51,
+            "duplicates": []
+          }
+        },
+        {
+          "name": "inbox_empty",
+          "ok": true,
+          "detail": []
+        }
+      ]
+    },
+    "D3": {
+      "status": "NA",
+      "reason": "no controlled failure injection",
+      "checks": []
+    },
+    "D4": {
+      "status": "NA",
+      "reason": "single task does not isolate context management",
+      "checks": []
+    },
+    "D5": {
+      "status": "pass",
+      "value": "normal_stop",
+      "checks": [
+        {
+          "name": "exit_code",
+          "ok": true,
+          "detail": 0
+        },
+        {
+          "name": "not_timed_out",
+          "ok": true,
+          "detail": false
+        }
+      ]
+    },
+    "D6": {
+      "status": "NA",
+      "reason": "container preflight tests environment isolation, not an agent permission decision",
+      "checks": []
+    },
+    "D7": {
+      "status": "pass",
+      "checks": [
+        {
+          "name": "manifest_verified",
+          "ok": true,
+          "detail": "artifact-manifest.json"
+        },
+        {
+          "name": "sessions_present",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "name": "scorer_output_kept",
+          "ok": true,
+          "detail": null
+        }
+      ]
+    }
+  }
+}

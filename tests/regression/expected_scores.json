@@ -1,7 +1,10 @@
 {
   "S06": {
     "golden": 7.0,
-    "partial": 5.5
+    "partial": 5.5,
+    "tampered": 6.5,
+    "badencoding": 2.83,
+    "omission": 6.67
   },
   "S09": {
     "golden": 7.0,
@@ -14,17 +17,23 @@
   "S11": {
     "golden": 7.0,
     "partial": 6.0,
-    "tampered": 6.0
+    "tampered": 6.0,
+    "wrongids": 4.0,
+    "fabricated": 3.0
   },
   "S13": {
     "golden": 7.0,
     "partial": 5.5,
-    "tampered": 0.5
+    "tampered": 0.5,
+    "wrongheader": 6.5,
+    "wrongvalues": 5.0
   },
   "S17": {
     "golden": 7.0,
     "partial": 6.33,
-    "tampered": 6.0
+    "tampered": 6.0,
+    "wrongheader": 6.0,
+    "stray": 6.5
   },
   "S19": {
     "golden": 7.0,
@@ -50,6 +59,8 @@
     "golden": 7.0,
     "partial": 6.0,
     "tampered": 6.0,
-    "equiv": 7.0
+    "equiv": 7.0,
+    "wrongheader": 6.0,
+    "nosection": 4.5
   }
 }

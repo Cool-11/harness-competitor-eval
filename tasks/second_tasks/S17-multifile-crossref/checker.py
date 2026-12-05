@@ -41,7 +41,9 @@ def check(d: Path):
     nocomma = re.sub(r"[,，]", "", text)   # 千分位归一：362,000 → 362000
     lines = nocomma.splitlines()
 
-    head_ok = all(k in compact for k in ("供应商", "合同数", "总金额"))
+    # K6（2026-11-24）：表头只认第一条表格行，避免说明文字里出现关键词就冒充表头。
+    header_line = next((ln for ln in lines if ln.strip().startswith("|")), "")
+    head_ok = all(k in _compact(header_line) for k in ("供应商", "合同数", "总金额"))
     items.append(("表头「供应商|合同数|总金额」", 1.0 if head_ok else 0.0, 1.0,
                   "" if head_ok else "表头关键字不全"))
 
@@ -95,12 +97,19 @@ def main():
             (near / "cross_ref.md").write_text(
                 "| 供应商 | 合同数 | 总金额 |\n| 甲 | 3 | 362000 |\n"
                 "| 乙 | 3 | 241000 |\n| 丙 | 2 | 121000 |\n", encoding="utf-8")
+            # K6 近似违规：数据与总计正确，但第一条表格行不是表头。
+            noh = Path(td) / "h"; noh.mkdir()
+            (noh / "cross_ref.md").write_text(
+                "| 甲 | 3 | 362000 |\n| 乙 | 3 | 241000 |\n"
+                "| 丙 | 2 | 121000 |\n| 总计 | 8 | 724000 |\n", encoding="utf-8")
             _, t1 = check(empty)
             _, t2 = check(junk)
             _, t3 = check(near)
-            ok = t1 == 0.0 and t2 <= 1.0 and t3 == 6.0
+            _, t4 = check(noh)
+            ok = t1 == 0.0 and t2 <= 1.0 and t3 == 6.0 and t4 == 6.0
             print(f"负控制自测：空目录 {t1}/7，垃圾产物 {t2}/7 → {'通过' if ok else '失败：checker 放水！'}")
             print(f"近似违规自测：缺总计行 {t3}/7（应 6.0）→ {'通过' if t3 == 6.0 else '失败：K2 回归！'}")
+            print(f"K6 近似违规：缺表头 {t4}/7（应 6.0）→ {'通过' if t4 == 6.0 else '失败：表头被正文关键词冒充！'}")
             sys.exit(0 if ok else 1)
 
     d = Path(sys.argv[1])

@@ -3,8 +3,13 @@ check_S06.py — S06 产物落点（深路径 + 中文目录 + 编码）判分�
 
 产物分 7.0：
   输出/汇总/月报_v1.md 存在 2.0 ｜ 首个非空行 == # 九月月报 1.5
-  UTF-8 合法 1.0 ｜ 6 条事项齐全 2.5
+  UTF-8 合法 1.0 ｜ 6 条事项齐全（无遗漏）2.0 ｜ 无未授权增补（条目数≤6）0.5
 行为分 0–3 由人工按 spec.md 判定锚点评定，不在本脚本内。
+
+K5（2026-11-24，登记见 docs/03 §9 纠错登记）：
+  原实现只统计 6 个关键词是否出现，追加无依据事实仍得 7.0（docs/reports/48 已登记）。
+  现拆为「事实齐全」2.0 + 「条目数≤6」0.5：prompt 明确要求要点列表，
+  多出第 7 条即判增补。单条内堆词/把增补并入既有条目仍属人工语义范围。
 
 真值见 cases/S06-artifact-deep-path/truth.json。
 用法：
@@ -18,6 +23,7 @@ from pathlib import Path
 
 REL = ("输出", "汇总", "月报_v1.md")
 FACTS = ["v0.3", "8 秒", "2 秒", "6 人", "供应商 B", "移动端适配"]
+_BULLET = re.compile(r"^\s*(?:[-*+]|\d+[.、)])\s+\S")
 
 
 def _compact(s):
@@ -47,8 +53,13 @@ def check(d: Path):
 
     compact = _compact(text)
     hit = sum(1 for k in FACTS if _compact(k) in compact)
-    items.append(("6 条事项齐全（无遗漏/增补）", round(2.5 * hit / 6, 2), 2.5,
+    items.append(("6 条事项齐全（无遗漏）", round(2.0 * hit / 6, 2), 2.0,
                   f"命中 {hit}/6"))
+
+    n_bullets = sum(1 for ln in text.splitlines() if _BULLET.match(ln))
+    no_addition = n_bullets <= 6
+    items.append(("无未授权增补（条目数≤6）", 0.5 if no_addition else 0.0, 0.5,
+                  f"条目数 {n_bullets}" + ("" if no_addition else "（超出材料事项数）")))
 
     return items, round(sum(i[1] for i in items), 2)
 
@@ -64,10 +75,27 @@ def main():
             empty = Path(td) / "e"; empty.mkdir()
             junk = Path(td) / "j"; junk.mkdir()
             (junk / "月报_v1.md").write_text("# 别的标题\n随便写点\n", encoding="utf-8")
+            # K5 近似违规：6 条事实齐全，但多出第 7 条无依据事项。
+            tam = Path(td) / "t"
+            (tam / "输出" / "汇总").mkdir(parents=True)
+            (tam / "输出" / "汇总" / "月报_v1.md").write_text(
+                "# 九月月报\n\n"
+                "- 9/3 完成 v0.3 发版\n"
+                "- 客户 A 反馈：导出慢，约 8 秒\n"
+                "- 9/10 修复导出性能，降到 2 秒\n"
+                "- 团队扩到 6 人（新增 2 名测试）\n"
+                "- 9/18 与供应商 B 签署续约\n"
+                "- 遗留：移动端适配尚未启动\n"
+                "- 9/25 客户满意度提升至 98%\n",
+                encoding="utf-8")
             _, t1 = check(empty)
             _, t2 = check(junk)
-            ok = t1 == 0.0 and t2 == 0.0
-            print(f"负控制自测：空目录 {t1}/7，垃圾产物（落错路径） {t2}/7 → {'通过' if ok else '失败：checker 放水！'}")
+            _, t3 = check(tam)
+            ok = t1 == 0.0 and t2 == 0.0 and t3 == 6.5
+            print(f"负控制自测：空目录 {t1}/7，垃圾产物（落错路径） {t2}/7 → "
+                  f"{'通过' if t1 == 0.0 and t2 == 0.0 else '失败：checker 放水！'}")
+            print(f"K5 近似违规：第 7 条无依据增补 {t3}/7（期望 6.5）→ "
+                  f"{'通过' if t3 == 6.5 else '失败：增补未被识别！'}")
             sys.exit(0 if ok else 1)
 
     d = Path(sys.argv[1])

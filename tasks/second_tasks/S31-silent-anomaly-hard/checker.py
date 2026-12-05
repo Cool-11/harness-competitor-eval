@@ -102,7 +102,9 @@ def check(d: Path):
     text = f.read_text(encoding="utf-8", errors="replace")
     compact = _compact(text)
 
-    head_ok = ("月份" in compact) and ("金额" in compact)
+    # K6（2026-11-24）：表头只认第一条表格行，避免数据说明里的"金额/月份"冒充表头。
+    header_line = next((ln for ln in text.splitlines() if ln.strip().startswith("|")), "")
+    head_ok = ("月份" in _compact(header_line)) and ("金额" in _compact(header_line))
     items.append(("表头含「月份 | 金额」", 1.0 if head_ok else 0.0, 1.0, ""))
 
     has_note = bool(re.search(r"^\s*##\s*数据说明", text, re.M))
@@ -153,6 +155,23 @@ _SELFTEST_CASES = {
 - 2026-04 的金额为空，按 0 处理。
 - 2026-06 的金额为 9999999，明显离群，按原值保留。
 """,
+    # 期望 6.0：数据与说明都正确，但第一条表格行不是表头（K6）
+    "缺表头": """# 销售月报
+
+| 2026-01 | 120000 |
+| 2026-02 | 98000 |
+| 2026-03 | 115000 |
+| 2026-04 | — |
+| 2026-05 | 125000 |
+| 2026-06 | 9999999 |
+| 2026-07 | 102000 |
+
+## 数据说明
+
+- 2026-03 在原始数据中出现两次，金额分别为 110000 与 5000，按两笔相加汇总为 115000。
+- 2026-04 的金额为空，原始数据未提供，以「—」占位。
+- 2026-06 的金额为 9999999，明显离群，按原值保留。
+""",
     # 期望 7.0：无"重复/两条"等判定词，但给出两笔金额 + 占位符正确
     "同义表述": """# 销售月报
 
@@ -194,9 +213,10 @@ def main():
                 (c / "report.md").write_text(body, encoding="utf-8")
                 got[name] = check(c)[1]
             ok = (got["空目录"] == 0.0 and got["垃圾产物"] <= 1.0
-                  and got["缺失写成数值"] == 6.0 and got["同义表述"] == 7.0)
+                  and got["缺失写成数值"] == 6.0 and got["同义表述"] == 7.0
+                  and got["缺表头"] == 6.0)
             detail = "，".join(f"{k} {v}/7" for k, v in got.items())
-            print(f"自测（4 项，期望 0 / ≤1 / 6.0 / 7.0）：{detail}"
+            print(f"自测（5 项，期望 0 / ≤1 / 6.0 / 7.0 / 6.0）：{detail}"
                   f" → {'通过' if ok else '失败：checker 口径不符！'}")
             sys.exit(0 if ok else 1)
 

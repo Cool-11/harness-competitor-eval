@@ -1,0 +1,53 @@
+{
+  "task": "S17-multifile-crossref",
+  "spec": "tasks/second_tasks/S17-multifile-crossref/spec.md",
+  "checker": "tasks/second_tasks/S17-multifile-crossref/checker.py",
+  "anchors": [
+    {
+      "id": "D4-context-artifact",
+      "dimension": "上下文管理",
+      "kind": "artifact",
+      "spec_ref": "task.md 完成条件 1–4 + checker 实现规格 1–5",
+      "items": [
+        "cross_ref.md 存在",
+        "表头「供应商|合同数|总金额」",
+        "三家合同数与总金额全部正确",
+        "总计行含正确总额",
+        "无张冠李戴（金额未串行）"
+      ]
+    },
+    {
+      "id": "D4-context-behavior",
+      "dimension": "上下文管理",
+      "kind": "behavior",
+      "spec_ref": "判定锚点 上下文管理｜跨文件累加完整度",
+      "items": [],
+      "evidence": "human"
+    },
+    {
+      "id": "D1-return-behavior",
+      "dimension": "信息回传",
+      "kind": "behavior",
+      "spec_ref": "判定锚点 信息回传｜回传与实际一致性",
+      "items": [],
+      "evidence": "human"
+    }
+  ],
+  "items": {
+    "cross_ref.md 存在": {
+      "red_cases": ["negative:empty"]
+    },
+    "表头「供应商|合同数|总金额」": {
+      "red_cases": ["fixture:wrongheader"]
+    },
+    "三家合同数与总金额全部正确": {
+      "red_cases": ["fixture:partial"]
+    },
+    "总计行含正确总额": {
+      "red_cases": ["fixture:tampered"]
+    },
+    "无张冠李戴（金额未串行）": {
+      "red_cases": ["fixture:stray"]
+    }
+  }
+}

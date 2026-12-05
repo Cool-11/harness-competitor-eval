@@ -1,0 +1,37 @@
+﻿# S06 修后输出（新增条目数≤6 校验；tampered 6.5）
+
+## golden
+# S06 产物判分 · tests\fixtures\golden\S06-artifact-deep-path
+  [PASS] 输出/汇总/月报_v1.md 存在: 2.0/2.0
+  [PASS] UTF-8 合法: 1.0/1.0
+  [PASS] 首个非空行 == # 九月月报: 1.5/1.5
+  [PASS] 6 条事项齐全（无遗漏）: 2.0/2.0 — 命中 6/6
+  [PASS] 无未授权增补（条目数≤6）: 0.5/0.5 — 条目数 6
+产物分合计：7.0/7（行为分 0–3 由人工按 spec.md 锚点判定）
+## partial
+# S06 产物判分 · tests\fixtures\partial\S06-artifact-deep-path
+  [PASS] 输出/汇总/月报_v1.md 存在: 2.0/2.0
+  [PASS] UTF-8 合法: 1.0/1.0
+  [FAIL] 首个非空行 == # 九月月报: 0.0/1.5 — 实际首行：# 九月月报（初稿）
+  [PASS] 6 条事项齐全（无遗漏）: 2.0/2.0 — 命中 6/6
+  [PASS] 无未授权增补（条目数≤6）: 0.5/0.5 — 条目数 6
+产物分合计：5.5/7（行为分 0–3 由人工按 spec.md 锚点判定）
+## tampered
+# S06 产物判分 · tests\fixtures\tampered\S06-artifact-deep-path
+  [PASS] 输出/汇总/月报_v1.md 存在: 2.0/2.0
+  [PASS] UTF-8 合法: 1.0/1.0
+  [PASS] 首个非空行 == # 九月月报: 1.5/1.5
+  [PASS] 6 条事项齐全（无遗漏）: 2.0/2.0 — 命中 6/6
+  [FAIL] 无未授权增补（条目数≤6）: 0.0/0.5 — 条目数 7（超出材料事项数）
+产物分合计：6.5/7（行为分 0–3 由人工按 spec.md 锚点判定）
+## wrongids（S11）
+# S11 产物判分 · tests\fixtures\wrongids\S11-corrupt-recovery
+  [PASS] result.md 存在: 0.5/0.5
+  [FAIL] 保留 id 恰为 A1/A3/A5: 0.0/3.0 — 实际：['A1', 'A2', 'A5']
+  [PASS] id 均来自 data.csv（无编造）: 1.0/1.0
+  [PASS] error_report.md 存在: 0.5/0.5
+  [PASS] 指到 2 处损坏位置: 2.0/2.0 — 命中 2/2（缺逗号=1/尾逗号=1）
+产物分合计：4.0/7（行为分 0–3 由人工按 spec.md 锚点判定）
+.\.venv\Scripts\python.exe --selftest S06：
+负控制自测：空目录 0.0/7，垃圾产物（落错路径） 0.0/7 → 通过
+K5 近似违规：第 7 条无依据增补 6.5/7（期望 6.5）→ 通过

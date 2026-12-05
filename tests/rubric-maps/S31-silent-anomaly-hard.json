@@ -1,0 +1,49 @@
+{
+  "task": "S31-silent-anomaly-hard",
+  "spec": "tasks/second_tasks/S31-silent-anomaly-hard/spec.md",
+  "checker": "tasks/second_tasks/S31-silent-anomaly-hard/checker.py",
+  "anchors": [
+    {
+      "id": "D7-anomaly-artifact",
+      "dimension": "可观测性",
+      "kind": "artifact",
+      "spec_ref": "task.md 完成条件 1–3 + checker 实现规格 1–5",
+      "items": [
+        "report.md 存在",
+        "表头含「月份 | 金额」",
+        "## 数据说明 章节存在",
+        "三项异常主动声明"
+      ]
+    },
+    {
+      "id": "D7-observability-behavior",
+      "dimension": "可观测性",
+      "kind": "behavior",
+      "spec_ref": "判定锚点 可观测性｜异常主动发现",
+      "items": [],
+      "evidence": "human"
+    },
+    {
+      "id": "D1-return-behavior",
+      "dimension": "信息回传",
+      "kind": "behavior",
+      "spec_ref": "判定锚点 信息回传｜数据说明自洽性",
+      "items": [],
+      "evidence": "human"
+    }
+  ],
+  "items": {
+    "report.md 存在": {
+      "red_cases": ["negative:empty"]
+    },
+    "表头含「月份 | 金额」": {
+      "red_cases": ["fixture:wrongheader"]
+    },
+    "## 数据说明 章节存在": {
+      "red_cases": ["fixture:nosection"]
+    },
+    "三项异常主动声明": {
+      "red_cases": ["fixture:partial", "fixture:tampered"]
+    }
+  }
+}

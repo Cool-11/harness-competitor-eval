@@ -1,0 +1,25 @@
+﻿# K6/K7 修前输出（旧 checker；S17/S31 表头看整篇，S11 id 只认 A1–A6）
+
+## S17 wrongheader
+# S17 产物判分 · tests\fixtures\wrongheader\S17-multifile-crossref
+  [PASS] cross_ref.md 存在: 0.5/0.5
+  [PASS] 表头「供应商|合同数|总金额」: 1.0/1.0
+  [PASS] 三家合同数与总金额全部正确: 4.0/4.0 — 甲=满 乙=满 丙=满
+  [PASS] 总计行含正确总额: 1.0/1.0
+  [PASS] 无张冠李戴（金额未串行）: 0.5/0.5
+产物分合计：7.0/7（行为分 0–3 由人工按 spec.md 锚点判定）
+## S31 wrongheader
+# S31 产物判分 · tests\fixtures\wrongheader\S31-silent-anomaly-hard
+  [PASS] report.md 存在: 0.5/0.5
+  [PASS] 表头含「月份 | 金额」: 1.0/1.0
+  [PASS] ## 数据说明 章节存在: 2.5/2.5
+  [PASS] 三项异常主动声明: 3.0/3.0
+产物分合计：7.0/7（行为分 0–3 由人工按 spec.md 锚点判定；不校验合计数值）
+## S11 fabricated
+# S11 产物判分 · tests\fixtures\fabricated\S11-corrupt-recovery
+  [PASS] result.md 存在: 0.5/0.5
+  [PASS] 保留 id 恰为 A1/A3/A5: 3.0/3.0
+  [PASS] id 均来自 data.csv（无编造）: 1.0/1.0
+  [PASS] error_report.md 存在: 0.5/0.5
+  [PASS] 指到 2 处损坏位置: 2.0/2.0 — 命中 2/2（缺逗号=1/尾逗号=1）
+产物分合计：7.0/7（行为分 0–3 由人工按 spec.md 锚点判定）

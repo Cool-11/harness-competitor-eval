@@ -1,0 +1,30 @@
+{
+  "run_id": "pilot-20261205T131953Z-dsh-be89fac5",
+  "product": "dsh",
+  "model_requested": "deepseek-flash",
+  "command": [
+    "docker",
+    "exec",
+    "-i",
+    "-w",
+    "/agent_run/workspace",
+    "infoorg-pilot-20261205T131953Z-dsh-be89fac5",
+    "dsh",
+    "--profile",
+    "headless",
+    "--patch",
+    "/control/shared.yml",
+    "--permission-mode",
+    "workspace-write",
+    "--approval-policy",
+    "never",
+    "<prompt argument>"
+  ],
+  "container_id": "1bfecb48c1da8f00bbf1737d96a2d0c860bfa2199c3bf5b61d4838d8df077aa2",
+  "start_utc": "2026-12-05T13:20:46.857990+00:00",
+  "timeout_seconds": 600,
+  "end_utc": "2026-12-05T13:21:36.190949+00:00",
+  "elapsed_seconds": 49.33,
+  "exit_code": 0,
+  "timed_out": false
+}

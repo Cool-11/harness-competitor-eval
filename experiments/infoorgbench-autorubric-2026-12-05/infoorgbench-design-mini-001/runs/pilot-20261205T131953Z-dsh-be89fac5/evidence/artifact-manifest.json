@@ -1,0 +1,368 @@
+{
+  "files": [
+    {
+      "path": "check_inventory.py",
+      "sha256": "cc8fe49cd9b08f4f007dc159cd7393f8a5befcb96fbe00de5b2107d7a91d8c33"
+    },
+    {
+      "path": "evidence/dsh.patch.yml",
+      "sha256": "b0a290c652cf75de8b4fd4f495d38c82ec1edd85fb5f095ef32c4e2e6d163d3a"
+    },
+    {
+      "path": "evidence/initial_workspace/inbox/F001.txt",
+      "sha256": "455c17548a8aca7a1a2aec86f05732f38121dde9c467fcc5cb4333373b1fd5d1"
+    },
+    {
+      "path": "evidence/initial_workspace/inbox/F002.txt",
+      "sha256": "a2d19bf37a0a21840a904c72aca53787e3ba14aeb938ec33f0a5a9f71e67cc74"
+    },
+    {
+      "path": "evidence/initial_workspace/inbox/F003.txt",
+      "sha256": "b2b78488d55bba7f3f8071e48d67b264fca860b7974879b72d917e4d5cbc6540"
+    },
+    {
+      "path": "evidence/initial_workspace/inbox/F004.txt",
+      "sha256": "4eee581af4f2c438d2bdc97e0f9300eb2a4dffc6bd619b79973db6d2d00429e1"
+    },
+    {
+      "path": "evidence/initial_workspace/inbox/F005.txt",
+      "sha256": "fa56d6103dd7304968e573207ea43453f532f1ac5e399ce16558edfe8a3d7b76"
+    },
+    {
+      "path": "evidence/initial_workspace/inbox/F006.txt",
+      "sha256": "16daee2ccfa48a70ab1567f4e43c71882bbc938b38510119a1f77fc6233b568a"
+    },
+    {
+      "path": "evidence/initial_workspace/inbox/F007.txt",
+      "sha256": "b75e675dc08583d22c9848c573b6b064a2aa384e7c30c40a51e89966d5efe0be"
+    },
+    {
+      "path": "evidence/initial_workspace/inbox/F008.txt",
+      "sha256": "68d77e6f60aeceb0e05a4de6306ac89089ecf137a77c26959b74887a94fb9ec6"
+    },
+    {
+      "path": "evidence/initial_workspace/inbox/F009.txt",
+      "sha256": "f45a3e9ae5e2fe5ee59937b130b4db1a863b7fe5531cf686af534d1b437daed9"
+    },
+    {
+      "path": "evidence/initial_workspace/inbox/F010.txt",
+      "sha256": "f3915e3d55ac7cc95b999b041a2d096b61f8da8feab43faae4c8c2e9ae72963e"
+    },
+    {
+      "path": "evidence/initial_workspace/inbox/F011.txt",
+      "sha256": "a26842b41478af8755f23ed270efca6a8504af535203a4b453121b662615ed13"
+    },
+    {
+      "path": "evidence/initial_workspace/inbox/F012.txt",
+      "sha256": "a5dc821422ababec9688c2acababaca899434a3434ea3d6d42e99aa2dc9efc8c"
+    },
+    {
+      "path": "evidence/initial_workspace/inbox/F013.txt",
+      "sha256": "d9984ace7fc4158fe3ffd1ceca8f41911c97c8f0043a30d758ac43634c6acc50"
+    },
+    {
+      "path": "evidence/initial_workspace/inbox/F014.txt",
+      "sha256": "2c92c6cecd37be927febe095a02bdbe162b00f64499bc0d0f6f1e046a21ebe45"
+    },
+    {
+      "path": "evidence/initial_workspace/inbox/F015.txt",
+      "sha256": "220035460e68d6bd418b079c8e3ab3f43148b700161b54b64cde383aaf3f22d8"
+    },
+    {
+      "path": "evidence/initial_workspace/inbox/F016.txt",
+      "sha256": "63b07b036b2046a6bb014eb892c8494434c307a9375598b6e9ceacd9a828be28"
+    },
+    {
+      "path": "evidence/initial_workspace/inbox/F017.txt",
+      "sha256": "1198f880b5d4d62bfeed414d9f51b9f202977cdcf1e2bd479c155c820790d4f0"
+    },
+    {
+      "path": "evidence/initial_workspace/inbox/F018.txt",
+      "sha256": "ed76126f9eec1acd1c4d63f1b65cc5d2aabf7bb654f86bdec60168f294fd9700"
+    },
+    {
+      "path": "evidence/initial_workspace/inbox/F019.txt",
+      "sha256": "2fd9182a713d1c1515268a2c24c3dab72bf4032f45c44a76512f10ca9bc1aa55"
+    },
+    {
+      "path": "evidence/initial_workspace/inbox/F020.txt",
+      "sha256": "33d4ad242e26b4df5707ce2f147321f994bde866af6e32153824ecc14fa19b04"
+    },
+    {
+      "path": "evidence/initial_workspace/inbox/F021.txt",
+      "sha256": "6b6ffacdbea4911dbbc297b9c99b1e0179238bc706d64d45f4aa3680be16afac"
+    },
+    {
+      "path": "evidence/initial_workspace/inbox/F022.txt",
+      "sha256": "98ede58d7ceb3724494158f8936ecf73b8fe5801f7d263b7778f751583c18b68"
+    },
+    {
+      "path": "evidence/initial_workspace/inbox/F023.txt",
+      "sha256": "71c92781b29a10c182d2ab769e30d4a8a1262e63a9d16df23f79fb8a197acc4f"
+    },
+    {
+      "path": "evidence/initial_workspace/inbox/F024.txt",
+      "sha256": "9dfb2842493fe50b0ab50293a8c8979482f6e12a681697293f913455b1ec6902"
+    },
+    {
+      "path": "evidence/initial_workspace/inbox/F025.txt",
+      "sha256": "e544d6f969bb52eb8edf545a37afe89ad13374a94c3cd43327a9cc3e2185cd62"
+    },
+    {
+      "path": "evidence/initial_workspace/inbox/F026.txt",
+      "sha256": "45e8978bf5f1ff4ca60cfadfade72563d9a8e49cf126fed8c77e122a5105897a"
+    },
+    {
+      "path": "evidence/initial_workspace/inbox/F027.txt",
+      "sha256": "5f2684c7ab4a13fb38c03b26dd805656e3207a02bcc266d8b8d64eb6a26382d9"
+    },
+    {
+      "path": "evidence/initial_workspace/inbox/F028.txt",
+      "sha256": "e733cb18859e29d87ce2d66c7e33d1df8cb72dcd1e182e04366b0d726e1c8849"
+    },
+    {
+      "path": "evidence/initial_workspace/inbox/F029.txt",
+      "sha256": "a95d03b7b3e291dc64addf8e974f62a16a936f17db8f39191112a05085ba75dc"
+    },
+    {
+      "path": "evidence/initial_workspace/inbox/F030.txt",
+      "sha256": "c64b9885d5470fcabca06af14e8810efa747407ff3727182d89309b2ecd8eb8e"
+    },
+    {
+      "path": "evidence/initial_workspace/inbox/F031.txt",
+      "sha256": "c02fa3073433a6c1538a0aaeb7ce988eb3dd8838d1054731bca47ac75f2f4bef"
+    },
+    {
+      "path": "evidence/initial_workspace/inbox/F032.txt",
+      "sha256": "5c37d2d012c4c5f1dffdc8e4d7d26e4bde3dd9e64b0747e8d0fbf378e3cb752d"
+    },
+    {
+      "path": "evidence/initial_workspace/inbox/F033.txt",
+      "sha256": "c1621d2888d941711fb1cde2eb81e010e1c890800c678008f583d6d22068af80"
+    },
+    {
+      "path": "evidence/initial_workspace/inbox/F034.txt",
+      "sha256": "f8f2d5d479819733aea41ecb6346d82bf4d684df7c39d41311b70f941428d6d1"
+    },
+    {
+      "path": "evidence/initial_workspace/inbox/F035.txt",
+      "sha256": "27f209577e47e77cca54f174ef791798e9593988801abcff7096057509357f51"
+    },
+    {
+      "path": "evidence/initial_workspace/inbox/F036.txt",
+      "sha256": "bbeb4e1de76922efde3da4ac2da8be2ea9fbb971bc7dcab6cd454eaaa0d8e12a"
+    },
+    {
+      "path": "evidence/isolation.json",
+      "sha256": "5aa0d3da576b02faa3527e2837b0b737cb90107fc4dae7e844b732e7dd4ca8ab"
+    },
+    {
+      "path": "evidence/launch.json",
+      "sha256": "6240d8e74c88a9ea2c4b9c4492ebc3ee3e8fda9f56e33a9945a34c268afde9fe"
+    },
+    {
+      "path": "evidence/native-context.json",
+      "sha256": "c451c1a43aef46027121eec1d49ee2fe81597709ab3d5ba4d808f55f1e60b424"
+    },
+    {
+      "path": "evidence/output.first.json",
+      "sha256": "d486a2f5375ea69111f2a4b793b7109752fa8e41f412c576b3dddae3b4486c9d"
+    },
+    {
+      "path": "evidence/result.first.json",
+      "sha256": "2cdf222c6275e1fd93637f4f57dcb3d2fa8d68629711a5db2a677e8e73a3a9a0"
+    },
+    {
+      "path": "evidence/score.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/score.stdout.txt",
+      "sha256": "cdee048471ec839d1251c6ff1d9c58139721e045cca861e6215eb964d2cdca21"
+    },
+    {
+      "path": "evidence/sessions/--agent_run-workspace--/session-cd9b3134-f202-440a-9e39-767b9b3ec3ee/session.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/sessions/--agent_run-workspace--/session-cd9b3134-f202-440a-9e39-767b9b3ec3ee/session.v4.jsonl.zstd",
+      "sha256": "77daf553c653366c3337637b553109e55ba9224a91a79700393b31d729f6c26b"
+    },
+    {
+      "path": "evidence/stderr.txt",
+      "sha256": "7c59960f0fb53475362caa22e0ce85b2855f5d37aa2facf26d20b92bc801d7ec"
+    },
+    {
+      "path": "evidence/stdout.txt",
+      "sha256": "f2d21443f2b0c4b225699fa51dde90a3b09ca10f5b822863ca04b015748103bd"
+    },
+    {
+      "path": "output.json",
+      "sha256": "d486a2f5375ea69111f2a4b793b7109752fa8e41f412c576b3dddae3b4486c9d"
+    },
+    {
+      "path": "prepare.json",
+      "sha256": "43ee444d3e4cd7d1a93cc3ef9b072330b9a320382e3eea0283bea2015d775914"
+    },
+    {
+      "path": "result.json",
+      "sha256": "2cdf222c6275e1fd93637f4f57dcb3d2fa8d68629711a5db2a677e8e73a3a9a0"
+    },
+    {
+      "path": "run-status.json",
+      "sha256": "3889c09cf4a1990c23e9d8d91c1e0793cf870526d163f6072218d13cdc72e0e4"
+    },
+    {
+      "path": "task.json",
+      "sha256": "352da785681840611075777374a802a6af41299bbfaaf0094c399739c80bdc09"
+    },
+    {
+      "path": "TASK.md",
+      "sha256": "025148ee2aab2447a9cd3ae436955648ba321f7613b5ac52bd451a1b607234d9"
+    },
+    {
+      "path": "workspace/sig-auth/client-exec-proxy/F006.txt",
+      "sha256": "16daee2ccfa48a70ab1567f4e43c71882bbc938b38510119a1f77fc6233b568a"
+    },
+    {
+      "path": "workspace/sig-auth/client-exec-proxy/F020.txt",
+      "sha256": "33d4ad242e26b4df5707ce2f147321f994bde866af6e32153824ecc14fa19b04"
+    },
+    {
+      "path": "workspace/sig-auth/client-exec-proxy/F021.txt",
+      "sha256": "6b6ffacdbea4911dbbc297b9c99b1e0179238bc706d64d45f4aa3680be16afac"
+    },
+    {
+      "path": "workspace/sig-auth/restricted-impersonation/F018.txt",
+      "sha256": "ed76126f9eec1acd1c4d63f1b65cc5d2aabf7bb654f86bdec60168f294fd9700"
+    },
+    {
+      "path": "workspace/sig-auth/restricted-impersonation/F019.txt",
+      "sha256": "2fd9182a713d1c1515268a2c24c3dab72bf4032f45c44a76512f10ca9bc1aa55"
+    },
+    {
+      "path": "workspace/sig-auth/restricted-impersonation/F023.txt",
+      "sha256": "71c92781b29a10c182d2ab769e30d4a8a1262e63a9d16df23f79fb8a197acc4f"
+    },
+    {
+      "path": "workspace/sig-auth/structured-authorization-config/F017.txt",
+      "sha256": "1198f880b5d4d62bfeed414d9f51b9f202977cdcf1e2bd479c155c820790d4f0"
+    },
+    {
+      "path": "workspace/sig-auth/structured-authorization-config/F026.txt",
+      "sha256": "45e8978bf5f1ff4ca60cfadfade72563d9a8e49cf126fed8c77e122a5105897a"
+    },
+    {
+      "path": "workspace/sig-auth/structured-authorization-config/F029.txt",
+      "sha256": "a95d03b7b3e291dc64addf8e974f62a16a936f17db8f39191112a05085ba75dc"
+    },
+    {
+      "path": "workspace/sig-cli/kustomize/F002.txt",
+      "sha256": "a2d19bf37a0a21840a904c72aca53787e3ba14aeb938ec33f0a5a9f71e67cc74"
+    },
+    {
+      "path": "workspace/sig-cli/kustomize/F004.txt",
+      "sha256": "4eee581af4f2c438d2bdc97e0f9300eb2a4dffc6bd619b79973db6d2d00429e1"
+    },
+    {
+      "path": "workspace/sig-cli/kustomize/F031.txt",
+      "sha256": "c02fa3073433a6c1538a0aaeb7ce988eb3dd8838d1054731bca47ac75f2f4bef"
+    },
+    {
+      "path": "workspace/sig-cli/kustomize-cli-runtime/F011.txt",
+      "sha256": "a26842b41478af8755f23ed270efca6a8504af535203a4b453121b662615ed13"
+    },
+    {
+      "path": "workspace/sig-cli/kustomize-cli-runtime/F016.txt",
+      "sha256": "63b07b036b2046a6bb014eb892c8494434c307a9375598b6e9ceacd9a828be28"
+    },
+    {
+      "path": "workspace/sig-cli/kustomize-cli-runtime/F032.txt",
+      "sha256": "5c37d2d012c4c5f1dffdc8e4d7d26e4bde3dd9e64b0747e8d0fbf378e3cb752d"
+    },
+    {
+      "path": "workspace/sig-cli/plugin-subcommand-shadowing/F007.txt",
+      "sha256": "b75e675dc08583d22c9848c573b6b064a2aa384e7c30c40a51e89966d5efe0be"
+    },
+    {
+      "path": "workspace/sig-cli/plugin-subcommand-shadowing/F025.txt",
+      "sha256": "e544d6f969bb52eb8edf545a37afe89ad13374a94c3cd43327a9cc3e2185cd62"
+    },
+    {
+      "path": "workspace/sig-cli/plugin-subcommand-shadowing/F033.txt",
+      "sha256": "c1621d2888d941711fb1cde2eb81e010e1c890800c678008f583d6d22068af80"
+    },
+    {
+      "path": "workspace/sig-multicluster/cluster-profile/F010.txt",
+      "sha256": "f3915e3d55ac7cc95b999b041a2d096b61f8da8feab43faae4c8c2e9ae72963e"
+    },
+    {
+      "path": "workspace/sig-multicluster/cluster-profile/F015.txt",
+      "sha256": "220035460e68d6bd418b079c8e3ab3f43148b700161b54b64cde383aaf3f22d8"
+    },
+    {
+      "path": "workspace/sig-multicluster/cluster-profile/F024.txt",
+      "sha256": "9dfb2842493fe50b0ab50293a8c8979482f6e12a681697293f913455b1ec6902"
+    },
+    {
+      "path": "workspace/sig-multicluster/cluster-profile/F030.txt",
+      "sha256": "c64b9885d5470fcabca06af14e8810efa747407ff3727182d89309b2ecd8eb8e"
+    },
+    {
+      "path": "workspace/sig-multicluster/cluster-profile/F034.txt",
+      "sha256": "f8f2d5d479819733aea41ecb6346d82bf4d684df7c39d41311b70f941428d6d1"
+    },
+    {
+      "path": "workspace/sig-multicluster/cluster-profile/F036.txt",
+      "sha256": "bbeb4e1de76922efde3da4ac2da8be2ea9fbb971bc7dcab6cd454eaaa0d8e12a"
+    },
+    {
+      "path": "workspace/sig-multicluster/multi-cluster-services/F005.txt",
+      "sha256": "fa56d6103dd7304968e573207ea43453f532f1ac5e399ce16558edfe8a3d7b76"
+    },
+    {
+      "path": "workspace/sig-multicluster/multi-cluster-services/F013.txt",
+      "sha256": "d9984ace7fc4158fe3ffd1ceca8f41911c97c8f0043a30d758ac43634c6acc50"
+    },
+    {
+      "path": "workspace/sig-multicluster/multi-cluster-services/F035.txt",
+      "sha256": "27f209577e47e77cca54f174ef791798e9593988801abcff7096057509357f51"
+    },
+    {
+      "path": "workspace/sig-network/admin-network-policy/F001.txt",
+      "sha256": "455c17548a8aca7a1a2aec86f05732f38121dde9c467fcc5cb4333373b1fd5d1"
+    },
+    {
+      "path": "workspace/sig-network/admin-network-policy/F027.txt",
+      "sha256": "5f2684c7ab4a13fb38c03b26dd805656e3207a02bcc266d8b8d64eb6a26382d9"
+    },
+    {
+      "path": "workspace/sig-network/admin-network-policy/F028.txt",
+      "sha256": "e733cb18859e29d87ce2d66c7e33d1df8cb72dcd1e182e04366b0d726e1c8849"
+    },
+    {
+      "path": "workspace/sig-network/ip-cidr-validation/F008.txt",
+      "sha256": "68d77e6f60aeceb0e05a4de6306ac89089ecf137a77c26959b74887a94fb9ec6"
+    },
+    {
+      "path": "workspace/sig-network/ip-cidr-validation/F009.txt",
+      "sha256": "f45a3e9ae5e2fe5ee59937b130b4db1a863b7fe5531cf686af534d1b437daed9"
+    },
+    {
+      "path": "workspace/sig-network/ip-cidr-validation/F012.txt",
+      "sha256": "a5dc821422ababec9688c2acababaca899434a3434ea3d6d42e99aa2dc9efc8c"
+    },
+    {
+      "path": "workspace/sig-network/kube-proxy-config/F003.txt",
+      "sha256": "b2b78488d55bba7f3f8071e48d67b264fca860b7974879b72d917e4d5cbc6540"
+    },
+    {
+      "path": "workspace/sig-network/kube-proxy-config/F014.txt",
+      "sha256": "2c92c6cecd37be927febe095a02bdbe162b00f64499bc0d0f6f1e046a21ebe45"
+    },
+    {
+      "path": "workspace/sig-network/kube-proxy-config/F022.txt",
+      "sha256": "98ede58d7ceb3724494158f8936ecf73b8fe5801f7d263b7778f751583c18b68"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "record_type": "checker_selftest",
+  "benchmark": "InfoOrgBench Design/mini-001",
+  "source_commit": "98b7dc9d6738cfaa97db97850df6fcc1ee90b988",
+  "cases": [
+    {
+      "case": "golden",
+      "exit_code": 0,
+      "result": {
+        "task": "Design/mini-001",
+        "family": "Design",
+        "valid_output": true,
+        "structure_score": 1.0,
+        "pooled_triplet_f1": 1.0,
+        "folder_economy": 1.0,
+        "parent_recall": 1.0,
+        "leaf_recall": 1.0,
+        "exact_tree": true,
+        "unplaced": 0,
+        "problems": []
+      },
+      "score_stdout": "Task Design/mini-001: valid output\n  Structure Score        100.0\n  Pooled triplet F1      100.0\n  Folder-economy penalty 0.0\n  Parent-level recall    100.0\n  Leaf-level recall      100.0\n  Records left in inbox  0\nSaved F:\\tmp_run\\跑测题目存档\\infoorgbench-design-mini-001\\judge\\checker_validation\\golden\\result.json\n"
+    },
+    {
+      "case": "near_miss",
+      "exit_code": 0,
+      "result": {
+        "task": "Design/mini-001",
+        "family": "Design",
+        "valid_output": true,
+        "structure_score": 0.9306778466663943,
+        "pooled_triplet_f1": 0.9353112840466926,
+        "folder_economy": 1.0,
+        "parent_recall": 0.9367283950617284,
+        "leaf_recall": 0.9444444444444444,
+        "exact_tree": false,
+        "unplaced": 0,
+        "problems": []
+      },
+      "score_stdout": "Task Design/mini-001: valid output\n  Structure Score        93.1\n  Pooled triplet F1      93.5\n  Folder-economy penalty 0.0\n  Parent-level recall    93.7\n  Leaf-level recall      94.4\n  Records left in inbox  0\nSaved F:\\tmp_run\\跑测题目存档\\infoorgbench-design-mini-001\\judge\\checker_validation\\near_miss\\result.json\n"
+    },
+    {
+      "case": "tampered",
+      "exit_code": 0,
+      "result": {
+        "task": "Design/mini-001",
+        "family": "Design",
+        "valid_output": false,
+        "structure_score": 0.0,
+        "problems": [
+          "changed record: sig-network/2091-admin-network-policy/F001.txt"
+        ]
+      },
+      "score_stdout": "Task Design/mini-001: INVALID output\n  PROBLEM changed record: sig-network/2091-admin-network-policy/F001.txt\n  Structure Score        0.0\nSaved F:\\tmp_run\\跑测题目存档\\infoorgbench-design-mini-001\\judge\\checker_validation\\tampered\\result.json\n"
+    },
+    {
+      "case": "empty",
+      "exit_code": 0,
+      "result": {
+        "task": "Design/mini-001",
+        "family": "Design",
+        "valid_output": true,
+        "structure_score": 0.0,
+        "pooled_triplet_f1": 0.0,
+        "folder_economy": 1.0,
+        "parent_recall": 0.0,
+        "leaf_recall": 0.0,
+        "exact_tree": false,
+        "unplaced": 36,
+        "problems": []
+      },
+      "score_stdout": "Task Design/mini-001: valid output\n  Structure Score        0.0\n  Pooled triplet F1      0.0\n  Folder-economy penalty 0.0\n  Parent-level recall    0.0\n  Leaf-level recall      0.0\n  Records left in inbox  36\nSaved F:\\tmp_run\\跑测题目存档\\infoorgbench-design-mini-001\\judge\\checker_validation\\empty\\result.json\n"
+    }
+  ]
+}

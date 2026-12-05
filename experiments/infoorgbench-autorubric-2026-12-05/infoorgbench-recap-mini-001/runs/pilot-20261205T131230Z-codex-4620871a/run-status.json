@@ -1,0 +1,28 @@
+{
+  "schema": "autorubric-run-status-v1",
+  "run_id": "pilot-20261205T131230Z-codex-4620871a",
+  "product": "codex",
+  "model_observed": null,
+  "provider_observed": null,
+  "execution_exit_code": 0,
+  "timed_out": false,
+  "official_scorer_exit_code": 0,
+  "valid_output": true,
+  "structure_score": 0.573872123274556,
+  "unplaced": 0,
+  "adjudication": "pass",
+  "comparison_admission": "included_as_configuration_observation",
+  "invalid_reason": null,
+  "reviewed_by": "author_self_review (agent-recorded)",
+  "human_signoff": "signed",
+  "native_score": 0.573872123274556,
+  "signoff": {
+    "by": "黄钧锶 (hjs)",
+    "role": "author_self_review",
+    "signed_utc": "2026-12-05T13:38:11.234157+00:00",
+    "basis": "chat confirmation of _registry/signoff-packet-20261205.md",
+    "scope": "adjudication + D1/D2/D5/D7 observations",
+    "packet": "_registry/signoff-packet-20261205.md",
+    "limits": "single trial per cell; different models; not causal, not stability, not a ranking"
+  }
+}

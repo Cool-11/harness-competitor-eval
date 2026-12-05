@@ -1,0 +1,35 @@
+{
+  "schema": "autorubric-prompt-adaptation-v1",
+  "task": "Recap/mini-001",
+  "generated_utc": "2026-12-05T13:36:56.271278+00:00",
+  "upstream": {
+    "source": "runs/pilot-20261205T125546Z-codex-ae69d9de/TASK.md",
+    "sha256": "7e3c359015d368c342bcd5c3d49d00a5a605c3a6417dfdfedd6f96e6c5c83177",
+    "note": "run_task.py prepare 生成的 TASK.md，未适配版本"
+  },
+  "rules": [
+    {
+      "rule": "R1",
+      "what": "work root -> container absolute path",
+      "occurrences": 1,
+      "pattern": "^- The working root is `[^`]+`\\.$",
+      "replacement": "- The working root is `/agent_run/workspace`."
+    },
+    {
+      "rule": "R2",
+      "what": "inventory check command -> python3 absolute path",
+      "occurrences": 1,
+      "pattern": "Run `python \"[^\"]*check_inventory\\.py\"`\\.",
+      "replacement": "Run `python3 \"/agent_run/check_inventory.py\"`."
+    }
+  ],
+  "changed_line_count": 4,
+  "diff": "--- upstream:TASK.md\n+++ task/prompt.txt\n@@ -1,7 +1,7 @@\n You are organizing a collection of text records into a folder hierarchy. Work on your own until the task is complete; no one will answer questions.\n \n Workspace\n-- The working root is `F:/tmp_run/跑测题目存档/infoorgbench-recap-mini-001/runs/pilot-20261205T125546Z-codex-ae69d9de/workspace`.\n+- The working root is `/agent_run/workspace`.\n - All 51 records start in inbox as <ID>.txt.\n - A record's ID is its filename without `.txt`.\n - The files on disk when you stop are your result. They are collected when you finish or when time or budget runs out, so place records as you go.\n@@ -27,5 +27,5 @@\n There are 51 records. No folder names are supplied.\n \n Finish\n-Run `python \"F:/tmp_run/跑测题目存档/infoorgbench-recap-mini-001/runs/pilot-20261205T125546Z-codex-ae69d9de/check_inventory.py\"`. It reports only missing, duplicated, changed, unexpected or unplaced files; it does not judge your placements. Fix any problem it reports. Then end with the final layout, read from the files on disk, as JSON only, with one entry per record:\n+Run `python3 \"/agent_run/check_inventory.py\"`. It reports only missing, duplicated, changed, unexpected or unplaced files; it does not judge your placements. Fix any problem it reports. Then end with the final layout, read from the files on disk, as JSON only, with one entry per record:\n {\"assignments\": [{\"id\": \"<ID>\", \"path\": [\"<group>\", \"<subgroup>\", \"<ID>.txt\"]}]}\n",
+  "result_sha256": "3895a10949736fa6363fef12c764c8cbfa80b4a3d9f2dd6d1806c6a128225302",
+  "prompt_sha256": "3895a10949736fa6363fef12c764c8cbfa80b4a3d9f2dd6d1806c6a128225302",
+  "verified_identical": true,
+  "allowlist_check": {
+    "only_two_rules_applied": true,
+    "host_path_leaks": []
+  }
+}

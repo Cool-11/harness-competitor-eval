@@ -1,0 +1,10 @@
+{
+  "run_id": "pilot-20261205T125546Z-dsh-976696a1",
+  "product": "dsh",
+  "model": "deepseek-flash",
+  "record_type": "product_run_candidate",
+  "task": "Recap/mini-001",
+  "prompt_sha256": "3895a10949736fa6363fef12c764c8cbfa80b4a3d9f2dd6d1806c6a128225302",
+  "task_revision": "98b7dc9d6738cfaa97db97850df6fcc1ee90b988",
+  "status": "prepared_not_started"
+}

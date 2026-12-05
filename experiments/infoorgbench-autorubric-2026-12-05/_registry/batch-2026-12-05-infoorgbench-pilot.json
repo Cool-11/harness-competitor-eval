@@ -1,0 +1,138 @@
+{
+  "schema": "autorubric-batch-v1",
+  "batch_id": "batch-2026-12-05-infoorgbench-pilot",
+  "created_utc": "2026-12-05T13:20:00+00:00",
+  "status": "signed",
+  "execution_note": "DSH 臂两题各 1 场均有效；Codex 臂 Recap 首场路由超时记 invalid、重试 1 场有效，Design 场命中 provider 用量上限记 invalid 并留场，等额度恢复后按新 run_id 补跑（不计 missing）。",
+  "purpose": "InfoOrgBench 原生文件整理任务的单次配置观察；不产出 Harness 因果或稳定性结论。",
+  "source": {
+    "benchmark": "InfoOrgBench",
+    "commit": "98b7dc9d6738cfaa97db97850df6fcc1ee90b988",
+    "local_snapshot": "C:\\tmp_run\\audit-infoorg"
+  },
+  "arms": {
+    "codex": {
+      "product": "codex",
+      "model": "gpt-6-sol",
+      "image": "infoorg-codex:0.167.0",
+      "network": "HTTPS_PROXY=http://host.docker.internal:12000"
+    },
+    "dsh": {
+      "product": "dsh",
+      "model": "deepseek-flash",
+      "model_label": "DeepSeek V4.1 Flash",
+      "image": "harness-p0-dsh:20261120",
+      "permissions": "workspace-write",
+      "approval": "never",
+      "skills": "disabled"
+    }
+  },
+  "tasks": [
+    {
+      "task": "Recap/mini-001",
+      "archive": "infoorgbench-recap-mini-001",
+      "records": 51,
+      "checker_validation": "golden 1.0 / near_miss partial / tampered 0.0",
+      "runs": {
+        "dsh": {
+          "run_id": "pilot-20261205T125546Z-dsh-976696a1",
+          "structure_score": 0.4394757947568984,
+          "adjudication": "pending_review"
+        },
+        "codex": [
+          {
+            "run_id": "pilot-20261205T125546Z-codex-ae69d9de",
+            "adjudication": "invalid",
+            "reason": "workspace routing discovery timed out"
+          },
+          {
+            "run_id": "pilot-20261205T131230Z-codex-4620871a",
+            "structure_score": 0.573872123274556,
+            "adjudication": "pending_review"
+          }
+        ]
+      }
+    },
+    {
+      "task": "Design/mini-001",
+      "archive": "infoorgbench-design-mini-001",
+      "records": 36,
+      "checker_validation": "golden 1.0 / near_miss 0.9307 / tampered 0.0 / empty 0.0",
+      "runs": {
+        "dsh": {
+          "run_id": "pilot-20261205T131953Z-dsh-be89fac5",
+          "structure_score": 0.9490781387181738,
+          "adjudication": "pending_review"
+        },
+        "codex": [
+          {
+            "run_id": "pilot-20261205T131953Z-codex-59892c68",
+            "adjudication": "invalid",
+            "reason": "provider usage limit hit before task execution",
+            "retry": "pending_quota"
+          }
+        ]
+      }
+    }
+  ],
+  "design": {
+    "trials_per_cell": 1,
+    "timeout_seconds": 600,
+    "stability_claim": "not_supported_single_trial",
+    "causal_claim": "not_supported_different_models"
+  },
+  "missing_denominator_policy": "未发射的臂记 missing，不进分母、不折 0；发射但无效的场记 invalid 并保留现场，也不折 0。",
+  "invalid_handling": "错误或超时保留原件；重跑必须新建 run_id，禁止覆盖既有槽位或补造运行前字段。",
+  "stop_lines": [
+    "模型路由或容器网络不可用时不重试超过一次，转记 invalid 并停止该臂。",
+    "同一题出现 checker 版本漂移或 prompt 哈希不一致时停止运行，先登记版本。",
+    "不因补齐表格或图而补跑旧槽位。"
+  ],
+  "score_contract": {
+    "native_primary": "structure_score (0..1, 展示时 ×100)",
+    "native_secondary": [
+      "valid_output",
+      "pooled_triplet_f1",
+      "folder_economy",
+      "parent_recall",
+      "leaf_recall",
+      "exact_tree",
+      "unplaced"
+    ],
+    "integrity_gate": "所有记录各出现一次且字节不变，否则 native score = 0",
+    "dimensions": "D1–D7 只记有证据触发的观察项，未测 = NA，禁止折成 0 或推算"
+  },
+  "adjudication_policy": "机械可判部分（票据、哈希、官方分数、隔离预检）自动生成终裁建议；语义与证据不足进人工队列，正式准入仍按 docs/22 人工 adjudicate。",
+  "signoff": {
+    "by": "黄钧锶 (hjs)",
+    "role": "author_self_review",
+    "signed_utc": "2026-12-05T13:39:00+00:00",
+    "packet": "_registry/signoff-packet-20261205.md",
+    "result": "3 场 pass + included_as_configuration_observation；2 场 invalid + excluded（签的是无效判定成立）",
+    "limits": "每格 1 次、两臂模型不同：不可表述为因果、稳定性或排行"
+  },
+  "machine_assertions": {
+    "tool": "_tools/verify_rubric.py",
+    "dimensions": [
+      "D1",
+      "D2",
+      "D5",
+      "D7"
+    ],
+    "na": [
+      "D3",
+      "D4",
+      "D6"
+    ],
+    "strict_mode": "有效场出现 D1/D2/D7 失败即非 0 退出"
+  },
+  "prompt_adaptation": {
+    "tool": "_tools/adapt_prompt.py",
+    "records": [
+      "infoorgbench-recap-mini-001/task/prompt-adaptation.json",
+      "infoorgbench-design-mini-001/task/prompt-adaptation.json"
+    ],
+    "rules": 2,
+    "verified_identical": true
+  }
+}

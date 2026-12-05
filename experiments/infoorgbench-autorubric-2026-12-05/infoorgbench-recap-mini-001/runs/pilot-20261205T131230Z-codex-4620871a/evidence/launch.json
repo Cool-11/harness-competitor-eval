@@ -1,0 +1,30 @@
+{
+  "run_id": "pilot-20261205T131230Z-codex-4620871a",
+  "product": "codex",
+  "model_requested": "gpt-6-sol",
+  "command": [
+    "docker",
+    "exec",
+    "-i",
+    "-w",
+    "/agent_run/workspace",
+    "infoorg-pilot-20261205T131230Z-codex-4620871a",
+    "codex",
+    "exec",
+    "--model",
+    "gpt-6-sol",
+    "--dangerously-bypass-approvals-and-sandbox",
+    "--skip-git-repo-check",
+    "--ignore-user-config",
+    "--ignore-rules",
+    "--json",
+    "<prompt via stdin>"
+  ],
+  "container_id": "98304e8fa621c45265dd8c0a58c39bf25e61a58f7e4603180d5ddb41c0fb50a0",
+  "start_utc": "2026-12-05T13:13:00.283746+00:00",
+  "timeout_seconds": 600,
+  "end_utc": "2026-12-05T13:14:21.360729+00:00",
+  "elapsed_seconds": 81.08,
+  "exit_code": 0,
+  "timed_out": false
+}

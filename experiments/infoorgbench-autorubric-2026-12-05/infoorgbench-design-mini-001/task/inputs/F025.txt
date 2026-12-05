@@ -1,0 +1,5 @@
+When user executes a subcommand of a built-in command, instead returning an "unknown command" error, `kubectl` will search this subcommand in external plugins with the name structure similar to current plugin search mechanism(e.g. `kubectl-create-foo`).
+
+If `kubectl` finds a match for the subcommand, it will execute this external plugin how it already does for external plugins currently.
+
+Because of starting as alpha and this is an explicitly opted-in feature, shadowing functionality will be hidden behind the environment variable and will only be used after exporting;

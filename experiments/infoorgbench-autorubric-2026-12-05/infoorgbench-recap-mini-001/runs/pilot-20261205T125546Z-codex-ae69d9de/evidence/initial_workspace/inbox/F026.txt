@@ -1,0 +1,1 @@
+Have a locator to help find the remote when it is lost.

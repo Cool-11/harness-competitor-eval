@@ -1,0 +1,7 @@
+Today an impersonator can impersonate another user if the impersonator has the permission of
+
+However, current impersonation mechanism is the "unrestricted impersonation" (or "legacy impersonation"), the impersonator can get more power through impersonation. And because of this, it is strongly suggested not to allow the controller to impersonate. More detailed discussion is in this issue
+
+There are use cases that needs a controller to be able to impersonate: A controller impersonates a node the controller is running on. This happens when per-node agents (CNI plugins for instance), want to read pods on a given node instead of unrestricted pod access. A controller runs as a deputy, receives request from the user, and impersonates the user to start/stop virtual machine or access vm console managed by kubevirt.
+
+This proposal is to introduce additional permissions for impersonation, so that any impersonator can impersonate in a more restricted way.

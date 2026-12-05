@@ -1,0 +1,28 @@
+{
+  "schema": "autorubric-run-status-v1",
+  "run_id": "pilot-20261205T125546Z-codex-ae69d9de",
+  "product": "codex",
+  "model_observed": null,
+  "provider_observed": null,
+  "execution_exit_code": 1,
+  "timed_out": false,
+  "official_scorer_exit_code": 0,
+  "valid_output": true,
+  "structure_score": 0.0,
+  "unplaced": 51,
+  "adjudication": "invalid",
+  "comparison_admission": "excluded",
+  "invalid_reason": "execution did not complete normally (exit=1, timed_out=False); provider message: {\"type\":\"error\",\"message\":\"Reconnecting... 2/5 (workspace routing discovery timed out)\"}",
+  "reviewed_by": "author_self_review (agent-recorded)",
+  "human_signoff": "signed",
+  "native_score": 0.0,
+  "signoff": {
+    "by": "黄钧锶 (hjs)",
+    "role": "author_self_review",
+    "signed_utc": "2026-12-05T13:38:11.234157+00:00",
+    "basis": "chat confirmation of _registry/signoff-packet-20261205.md",
+    "scope": "invalid determination confirmed",
+    "packet": "_registry/signoff-packet-20261205.md",
+    "limits": "single trial per cell; different models; not causal, not stability, not a ranking"
+  }
+}

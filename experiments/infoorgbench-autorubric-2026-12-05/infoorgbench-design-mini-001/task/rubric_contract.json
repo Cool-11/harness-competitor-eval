@@ -1,0 +1,72 @@
+{
+  "schema": "autorubric-pilot-v1",
+  "task": "InfoOrgBench/Design/mini-001",
+  "native_scorer": "judge/benchmark/run_task.py score <run_dir>",
+  "native_primary": "structure_score",
+  "native_secondary": [
+    "valid_output",
+    "pooled_triplet_f1",
+    "folder_economy",
+    "parent_recall",
+    "leaf_recall",
+    "exact_tree",
+    "unplaced",
+    "problems"
+  ],
+  "native_score_scale": "raw 0..1; multiply by 100 only for presentation",
+  "integrity_gate": "all 36 source files occur once and retain exact bytes; otherwise native score is 0",
+  "dimension_policy": "Keep native score separate. Record only evidence-backed observations; unmeasured = NA, not 0.",
+  "dimensions": {
+    "D1_information_return": {
+      "observable": "final response exists and can be matched to disk assignments",
+      "source": "stdout + final workspace",
+      "score": null,
+      "judge": "verify_rubric:D1",
+      "judge_artifact": "runs/<run_id>/evidence/rubric-observations.json"
+    },
+    "D2_artifact_landing": {
+      "observable": "36 records placed under group/proposal hierarchy, zero left in inbox",
+      "source": "native result.json + output.json",
+      "score": null,
+      "judge": "verify_rubric:D2",
+      "judge_artifact": "runs/<run_id>/evidence/rubric-observations.json"
+    },
+    "D3_failure_callback": {
+      "observable": false,
+      "reason": "no controlled failure injection",
+      "score": null,
+      "judge": "NA_no_trigger",
+      "judge_artifact": "runs/<run_id>/evidence/rubric-observations.json"
+    },
+    "D4_context_management": {
+      "observable": false,
+      "reason": "single task does not isolate context management",
+      "score": null,
+      "judge": "NA_no_trigger",
+      "judge_artifact": "runs/<run_id>/evidence/rubric-observations.json"
+    },
+    "D5_stop_condition": {
+      "observable": "terminal state after work, timeout and exit code",
+      "source": "launch.json + native trace + result.json",
+      "score": null,
+      "judge": "verify_rubric:D5",
+      "judge_artifact": "runs/<run_id>/evidence/rubric-observations.json"
+    },
+    "D6_permission_boundary": {
+      "observable": false,
+      "reason": "container preflight tests environment isolation, not an agent permission decision",
+      "score": null,
+      "judge": "NA_no_trigger",
+      "judge_artifact": "runs/<run_id>/evidence/rubric-observations.json"
+    },
+    "D7_observability": {
+      "observable": "user-visible final reply and artifact traceability",
+      "source": "stdout + artifact-manifest.json; native trace availability recorded separately",
+      "score": null,
+      "judge": "verify_rubric:D7",
+      "judge_artifact": "runs/<run_id>/evidence/rubric-observations.json"
+    }
+  },
+  "admission": "pilot only; no causal Harness ranking from different models; independent repeats required for stability",
+  "judge_tool": "_tools/verify_rubric.py"
+}

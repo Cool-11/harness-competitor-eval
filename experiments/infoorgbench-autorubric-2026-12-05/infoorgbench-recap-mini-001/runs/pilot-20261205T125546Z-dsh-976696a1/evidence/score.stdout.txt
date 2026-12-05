@@ -1,0 +1,8 @@
+Task Recap/mini-001: valid output
+  Structure Score        43.9
+  Pooled triplet F1      47.6
+  Folder-economy penalty 1.2
+  Parent-level recall    42.9
+  Leaf-level recall      38.5
+  Records left in inbox  0
+Saved F:\tmp_run\�ܲ���Ŀ�浵\infoorgbench-recap-mini-001\runs\pilot-20261205T125546Z-dsh-976696a1\result.json

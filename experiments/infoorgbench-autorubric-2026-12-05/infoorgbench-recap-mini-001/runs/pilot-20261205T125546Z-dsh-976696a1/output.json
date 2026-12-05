@@ -1,0 +1,361 @@
+{
+ "assignments": [
+  {
+   "id": "F029",
+   "path": [
+    "concept-design",
+    "actions"
+   ]
+  },
+  {
+   "id": "F033",
+   "path": [
+    "concept-design",
+    "actions"
+   ]
+  },
+  {
+   "id": "F011",
+   "path": [
+    "concept-design",
+    "decisions"
+   ]
+  },
+  {
+   "id": "F013",
+   "path": [
+    "concept-design",
+    "decisions"
+   ]
+  },
+  {
+   "id": "F016",
+   "path": [
+    "concept-design",
+    "decisions"
+   ]
+  },
+  {
+   "id": "F017",
+   "path": [
+    "concept-design",
+    "decisions"
+   ]
+  },
+  {
+   "id": "F022",
+   "path": [
+    "concept-design",
+    "decisions"
+   ]
+  },
+  {
+   "id": "F038",
+   "path": [
+    "concept-design",
+    "decisions"
+   ]
+  },
+  {
+   "id": "F040",
+   "path": [
+    "concept-design",
+    "decisions"
+   ]
+  },
+  {
+   "id": "F044",
+   "path": [
+    "concept-design",
+    "decisions"
+   ]
+  },
+  {
+   "id": "F002",
+   "path": [
+    "concept-design",
+    "overview"
+   ]
+  },
+  {
+   "id": "F010",
+   "path": [
+    "concept-design",
+    "overview"
+   ]
+  },
+  {
+   "id": "F028",
+   "path": [
+    "concept-design",
+    "overview"
+   ]
+  },
+  {
+   "id": "F032",
+   "path": [
+    "concept-design",
+    "overview"
+   ]
+  },
+  {
+   "id": "F037",
+   "path": [
+    "concept-design",
+    "overview"
+   ]
+  },
+  {
+   "id": "F007",
+   "path": [
+    "concept-design",
+    "problems"
+   ]
+  },
+  {
+   "id": "F030",
+   "path": [
+    "kickoff",
+    "actions"
+   ]
+  },
+  {
+   "id": "F045",
+   "path": [
+    "kickoff",
+    "actions"
+   ]
+  },
+  {
+   "id": "F023",
+   "path": [
+    "kickoff",
+    "decisions"
+   ]
+  },
+  {
+   "id": "F005",
+   "path": [
+    "kickoff",
+    "overview"
+   ]
+  },
+  {
+   "id": "F008",
+   "path": [
+    "kickoff",
+    "overview"
+   ]
+  },
+  {
+   "id": "F018",
+   "path": [
+    "kickoff",
+    "overview"
+   ]
+  },
+  {
+   "id": "F031",
+   "path": [
+    "kickoff",
+    "overview"
+   ]
+  },
+  {
+   "id": "F035",
+   "path": [
+    "kickoff",
+    "overview"
+   ]
+  },
+  {
+   "id": "F041",
+   "path": [
+    "kickoff",
+    "overview"
+   ]
+  },
+  {
+   "id": "F048",
+   "path": [
+    "kickoff",
+    "overview"
+   ]
+  },
+  {
+   "id": "F051",
+   "path": [
+    "kickoff",
+    "overview"
+   ]
+  },
+  {
+   "id": "F021",
+   "path": [
+    "prototype-review",
+    "actions"
+   ]
+  },
+  {
+   "id": "F025",
+   "path": [
+    "prototype-review",
+    "actions"
+   ]
+  },
+  {
+   "id": "F042",
+   "path": [
+    "prototype-review",
+    "actions"
+   ]
+  },
+  {
+   "id": "F012",
+   "path": [
+    "prototype-review",
+    "decisions"
+   ]
+  },
+  {
+   "id": "F019",
+   "path": [
+    "prototype-review",
+    "decisions"
+   ]
+  },
+  {
+   "id": "F020",
+   "path": [
+    "prototype-review",
+    "decisions"
+   ]
+  },
+  {
+   "id": "F039",
+   "path": [
+    "prototype-review",
+    "decisions"
+   ]
+  },
+  {
+   "id": "F047",
+   "path": [
+    "prototype-review",
+    "decisions"
+   ]
+  },
+  {
+   "id": "F050",
+   "path": [
+    "prototype-review",
+    "decisions"
+   ]
+  },
+  {
+   "id": "F006",
+   "path": [
+    "prototype-review",
+    "overview"
+   ]
+  },
+  {
+   "id": "F009",
+   "path": [
+    "prototype-review",
+    "overview"
+   ]
+  },
+  {
+   "id": "F014",
+   "path": [
+    "prototype-review",
+    "overview"
+   ]
+  },
+  {
+   "id": "F027",
+   "path": [
+    "prototype-review",
+    "overview"
+   ]
+  },
+  {
+   "id": "F049",
+   "path": [
+    "prototype-review",
+    "overview"
+   ]
+  },
+  {
+   "id": "F001",
+   "path": [
+    "requirements",
+    "decisions"
+   ]
+  },
+  {
+   "id": "F003",
+   "path": [
+    "requirements",
+    "decisions"
+   ]
+  },
+  {
+   "id": "F026",
+   "path": [
+    "requirements",
+    "decisions"
+   ]
+  },
+  {
+   "id": "F046",
+   "path": [
+    "requirements",
+    "decisions"
+   ]
+  },
+  {
+   "id": "F004",
+   "path": [
+    "requirements",
+    "overview"
+   ]
+  },
+  {
+   "id": "F015",
+   "path": [
+    "requirements",
+    "overview"
+   ]
+  },
+  {
+   "id": "F024",
+   "path": [
+    "requirements",
+    "overview"
+   ]
+  },
+  {
+   "id": "F034",
+   "path": [
+    "requirements",
+    "overview"
+   ]
+  },
+  {
+   "id": "F043",
+   "path": [
+    "requirements",
+    "overview"
+   ]
+  },
+  {
+   "id": "F036",
+   "path": [
+    "requirements",
+    "problems"
+   ]
+  }
+ ]
+}

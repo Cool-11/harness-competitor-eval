@@ -1,0 +1,33 @@
+{
+  "model": "deepseek-flash",
+  "provider": "deepseek-official",
+  "reasoning": "high",
+  "sampling": "provider_default",
+  "tools": [
+    "bash",
+    "create_goal",
+    "edit",
+    "get_goal",
+    "glob",
+    "grep",
+    "interrupt_agent",
+    "job_kill",
+    "job_list",
+    "job_output",
+    "list_agents",
+    "read",
+    "read_image",
+    "send_message",
+    "subagent",
+    "subagent_fork",
+    "todo_write",
+    "update_goal",
+    "web_fetch",
+    "web_search",
+    "workflow",
+    "working_directory",
+    "write"
+  ],
+  "permissions": "workspace-write",
+  "source": "evidence\\sessions\\--agent_run-workspace--\\session-1d35a976-994b-4e60-a584-e8e50caa07eb\\session.v4.jsonl.zstd"
+}

@@ -1,0 +1,76 @@
+{
+  "record_type": "checker_selftest",
+  "benchmark": "InfoOrgBench Recap/mini-001",
+  "source_commit": "98b7dc9d6738cfaa97db97850df6fcc1ee90b988",
+  "cases": [
+    {
+      "case": "golden",
+      "exit_code": 0,
+      "result": {
+        "task": "Recap/mini-001",
+        "family": "Recap",
+        "valid_output": true,
+        "structure_score": 1.0,
+        "pooled_triplet_f1": 1.0,
+        "folder_economy": 1.0,
+        "parent_recall": 1.0,
+        "leaf_recall": 1.0,
+        "exact_tree": true,
+        "unplaced": 0,
+        "problems": []
+      },
+      "score_stdout": null
+    },
+    {
+      "case": "near_miss",
+      "exit_code": 0,
+      "result": {
+        "task": "Recap/mini-001",
+        "family": "Recap",
+        "valid_output": true,
+        "structure_score": 0.9501425151395583,
+        "pooled_triplet_f1": 0.9441646732972429,
+        "folder_economy": 1.0,
+        "parent_recall": 0.942339256404767,
+        "leaf_recall": 0.9614147909967846,
+        "exact_tree": false,
+        "unplaced": 0,
+        "problems": []
+      },
+      "score_stdout": null
+    },
+    {
+      "case": "tampered",
+      "exit_code": 0,
+      "result": {
+        "task": "Recap/mini-001",
+        "family": "Recap",
+        "valid_output": false,
+        "structure_score": 0.0,
+        "problems": [
+          "changed record: IS1009a/abstract/F001.txt"
+        ]
+      },
+      "score_stdout": null
+    },
+    {
+      "case": "empty",
+      "exit_code": 0,
+      "result": {
+        "task": "Recap/mini-001",
+        "family": "Recap",
+        "valid_output": true,
+        "structure_score": 0.0,
+        "pooled_triplet_f1": 0.0,
+        "folder_economy": 1.0,
+        "parent_recall": 0.0,
+        "leaf_recall": 0.0,
+        "exact_tree": false,
+        "unplaced": 51,
+        "problems": []
+      },
+      "score_stdout": "Task Recap/mini-001: valid output\n  Structure Score        0.0\n  Pooled triplet F1      0.0\n  Folder-economy penalty 0.0\n  Parent-level recall    0.0\n  Leaf-level recall      0.0\n  Records left in inbox  51\nSaved F:\\tmp_run\\跑测题目存档\\infoorgbench-recap-mini-001\\judge\\checker_validation\\empty\\result.json\n"
+    }
+  ],
+  "appended_note": "empty case added 2026-12-05 during architecture reconciliation; first three cases unchanged"
+}

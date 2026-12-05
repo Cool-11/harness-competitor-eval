@@ -59,6 +59,46 @@ def balance(key: str) -> dict:
     return json.loads(command(['node', '--input-type=module', '-e', script], input=key))
 
 
+def budget_log(out: Path, run_id: str) -> Path:
+    """按 run_id 命名预算账；同名已存在则拒绝，不重复覆盖既有现场。"""
+    path = out / f'budget-{run_id}.jsonl'
+    if path.exists():
+        raise ValueError(f'budget log already recorded for run_id {run_id}; use a new run_id')
+    return path
+
+
+def summarize_budget(path: Path) -> dict:
+    """把代理账拆成 reserved 上界与实际用量折算，不把 reserved 当扣费。
+
+    同一 call 的流式 usage 只按各字段最大值取一次，避免 message_start 与
+    message_delta 重复累加；单价沿用代理的输入 2 / 输出 8 元每百万 token。
+    """
+    reserved = 0.0
+    calls: dict[int, dict] = {}
+    blocked = 0
+    for line in path.read_text(encoding='utf-8').splitlines():
+        if not line.strip():
+            continue
+        row = json.loads(line)
+        event = row.get('event')
+        if event == 'reservation':
+            reserved = max(reserved, float(row.get('cumulative_reserved_cny') or 0))
+        elif event == 'usage':
+            slot = calls.setdefault(int(row.get('call') or 0),
+                                    {'input': 0, 'cache': 0, 'output': 0})
+            usage = row.get('usage') or {}
+            slot['input'] = max(slot['input'], int(usage.get('input_tokens') or 0))
+            slot['cache'] = max(slot['cache'], int(usage.get('cache_read_input_tokens') or 0))
+            slot['output'] = max(slot['output'], int(usage.get('output_tokens') or 0))
+        elif event == 'blocked_or_error':
+            blocked += 1
+    actual = sum((slot['input'] + slot['cache']) * 2 / 1e6 + slot['output'] * 8 / 1e6
+                 for slot in calls.values())
+    return {'reserved_cny': round(reserved, 6), 'actual_cny_estimate': round(actual, 6),
+            'calls': len(calls), 'blocked_requests': blocked,
+            'actual_basis': 'usage token × 输入 2 / 输出 8 元每百万；缓存折扣与其他费用未计入，仅作折算'}
+
+
 def launch_dsh(name: str, prompt: str, runtime: Path, label: str, timeout: float, session: str = '') -> dict:
     args=['docker','exec','-i','-w','/work',name,'dsh','--profile','headless','--patch','/control/shared.yml',
           '--permission-mode','workspace-write','--approval-policy','never']
@@ -190,8 +230,11 @@ def run(out: Path, root: Path):
             if arm=='C0' and raw==full:break
             if arm=='C1' and (raw!=full or not listing):break
     finally:
-        try:docker('cp',proxy+':/state/budget.jsonl',str(out/'budget.jsonl'))
-        except subprocess.CalledProcessError:pass
+        try:
+            path=budget_log(out,out.name)
+            docker('cp',proxy+':/state/budget.jsonl',str(path))
+            write(out/f'budget-summary-{out.name}.json',{'run_id':out.name,'log':str(path),**summarize_budget(path)})
+        except (subprocess.CalledProcessError, ValueError):pass
         try:write(out/'balance-after.json',balance(key))
         finally:
             docker('stop','--time','1',proxy)

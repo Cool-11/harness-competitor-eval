@@ -35,5 +35,5 @@
 ## 证据与缺陷登记
 
 - 首轮 A1/A2 与新 B 臂均为独立 run 身份；容器、`shared.yml`、`merged-config.yml`、session、产物、checker 输出均已归档。
-- 缺陷：预算日志曾按固定名 `budget-run2.jsonl` 写入，重跑时覆盖了原 A2 的日志（原为 8 次请求、¥1.219）。A2 的 `run.json` 与 `checker_output.txt` 未受影响；脚本已改为顺序命名（`budget-run<n>.jsonl`），本次订正后生效。
+- 缺陷：预算日志曾按固定名 `budget-run2.jsonl` 写入，重跑时覆盖了原 A2 的日志（原为 8 次请求、¥1.219）。A2 的 `run.json` 与 `checker_output.txt` 未受影响；脚本先改为顺序命名（`budget-run<n>.jsonl`），2026-12-05 再改为按 `run_id` 命名且拒绝覆盖（见 [docs/52](../../docs/52-W7导师意见处置与机制探针全尝试总账-2026-12-05.md) §5）。
 - 预算口径：以上均为 `reserved` 上界，不等于实际扣费；`balance-before/after` 两次读数均为 ¥8.03，与代理计数并存，不做折算。

@@ -18,6 +18,7 @@ import cli_batch
 import dsh_export
 from p0_dsh_isolated import (
     REPO, IMAGE, PATCH, command, docker, write, credential, balance, launch_dsh,
+    budget_log, summarize_budget,
 )
 
 TASK = 'S26'
@@ -144,8 +145,11 @@ def run(out: Path, root: Path):
         write(out / 'results.json', {'status': 'executed_pending_human_review', 'runs': [record]})
     finally:
         try:
-            docker('cp', proxy + ':/state/budget.jsonl', str(out / 'budget.jsonl'))
-        except subprocess.CalledProcessError:
+            path = budget_log(out, out.name)
+            docker('cp', proxy + ':/state/budget.jsonl', str(path))
+            write(out / f'budget-summary-{out.name}.json',
+                  {'run_id': out.name, 'log': str(path), **summarize_budget(path)})
+        except (subprocess.CalledProcessError, ValueError):
             pass
         try:
             write(out / 'balance-after.json', balance(key))

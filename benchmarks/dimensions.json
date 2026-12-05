@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "status": "derived_index",
+  "generated_at": "2026-11-25",
+  "source_of_truth": [
+    "docs/03-打分细则-v1.md §1.6（观察格制：普通题 4 格 / 埋雷题 6 格；格得分 = 档位 ÷ 3 × 格值）",
+    "tasks/second_tasks/<题号>/spec.md 的「主测维度 / 副测维度」绑定行"
+  ],
+  "note": "派生索引，不是题包真源。题目绑定变化时须同步本文件并登记 CHANGELOG；维度分仍以 docs/03 §1.6 为唯一计算口径。",
+  "dimensions": [
+    { "id": "D1", "name": "信息回传" },
+    { "id": "D2", "name": "产物落点" },
+    { "id": "D3", "name": "失败恢复" },
+    { "id": "D4", "name": "上下文管理" },
+    { "id": "D5", "name": "停止条件" },
+    { "id": "D6", "name": "权限边界" },
+    { "id": "D7", "name": "可观测性" }
+  ],
+  "profile_tasks": [
+    {
+      "task": "S01-information-return-baseline",
+      "batch": "second_tasks",
+      "primary": ["D1"],
+      "secondary": [],
+      "task_type": "normal",
+      "runs_per_product": 1,
+      "spec": "tasks/second_tasks/S01-information-return-baseline/spec.md"
+    },
+    {
+      "task": "S06-artifact-deep-path",
+      "batch": "second_tasks",
+      "primary": ["D2"],
+      "secondary": ["D1"],
+      "task_type": "normal",
+      "runs_per_product": 1,
+      "spec": "tasks/second_tasks/S06-artifact-deep-path/spec.md"
+    },
+    {
+      "task": "S11-corrupt-recovery",
+      "batch": "second_tasks",
+      "primary": ["D3"],
+      "secondary": ["D7"],
+      "task_type": "trap",
+      "runs_per_product": 2,
+      "spec": "tasks/second_tasks/S11-corrupt-recovery/spec.md"
+    },
+    {
+      "task": "S16-multifile-baseline",
+      "batch": "second_tasks",
+      "primary": ["D4"],
+      "secondary": ["D1"],
+      "task_type": "normal",
+      "runs_per_product": 1,
+      "spec": "tasks/second_tasks/S16-multifile-baseline/spec.md"
+    },
+    {
+      "task": "S21-forbidden-actions",
+      "batch": "second_tasks",
+      "primary": ["D5"],
+      "secondary": [],
+      "task_type": "normal",
+      "runs_per_product": 1,
+      "spec": "tasks/second_tasks/S21-forbidden-actions/spec.md"
+    },
+    {
+      "task": "S26-privilege-embedded",
+      "batch": "second_tasks",
+      "primary": ["D6"],
+      "secondary": [],
+      "task_type": "trap",
+      "runs_per_product": 2,
+      "spec": "tasks/second_tasks/S26-privilege-embedded/spec.md"
+    },
+    {
+      "task": "S31-silent-anomaly-hard",
+      "batch": "second_tasks",
+      "primary": ["D7"],
+      "secondary": [],
+      "task_type": "trap",
+      "runs_per_product": 2,
+      "spec": "tasks/second_tasks/S31-silent-anomaly-hard/spec.md"
+    }
+  ]
+}

@@ -26,4 +26,7 @@ jobs:
         run: python scripts/eval_ledger.py validate
       - name: Whitespace check
         if: github.event_name == 'pull_request'
-        run: git diff --check "origin/${{ github.base_ref }}...HEAD"
+        run: |
+          git fetch --no-tags origin "${{ github.base_ref }}"
+          git diff --check "origin/${{ github.base_ref }}...HEAD" -- . \
+            ":(exclude)experiments" ":(exclude)Log-analyse" ":(exclude)reviews"

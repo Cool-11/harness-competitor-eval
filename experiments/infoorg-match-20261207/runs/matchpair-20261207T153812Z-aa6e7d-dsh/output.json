@@ -1,0 +1,361 @@
+{
+ "assignments": [
+  {
+   "id": "F029",
+   "path": [
+    "concept-design",
+    "actions"
+   ]
+  },
+  {
+   "id": "F033",
+   "path": [
+    "concept-design",
+    "actions"
+   ]
+  },
+  {
+   "id": "F011",
+   "path": [
+    "concept-design",
+    "decisions"
+   ]
+  },
+  {
+   "id": "F013",
+   "path": [
+    "concept-design",
+    "decisions"
+   ]
+  },
+  {
+   "id": "F002",
+   "path": [
+    "concept-design",
+    "overview"
+   ]
+  },
+  {
+   "id": "F024",
+   "path": [
+    "concept-design",
+    "overview"
+   ]
+  },
+  {
+   "id": "F043",
+   "path": [
+    "concept-design",
+    "overview"
+   ]
+  },
+  {
+   "id": "F021",
+   "path": [
+    "detailed-design",
+    "actions"
+   ]
+  },
+  {
+   "id": "F025",
+   "path": [
+    "detailed-design",
+    "actions"
+   ]
+  },
+  {
+   "id": "F042",
+   "path": [
+    "detailed-design",
+    "actions"
+   ]
+  },
+  {
+   "id": "F016",
+   "path": [
+    "detailed-design",
+    "decisions"
+   ]
+  },
+  {
+   "id": "F017",
+   "path": [
+    "detailed-design",
+    "decisions"
+   ]
+  },
+  {
+   "id": "F020",
+   "path": [
+    "detailed-design",
+    "decisions"
+   ]
+  },
+  {
+   "id": "F038",
+   "path": [
+    "detailed-design",
+    "decisions"
+   ]
+  },
+  {
+   "id": "F040",
+   "path": [
+    "detailed-design",
+    "decisions"
+   ]
+  },
+  {
+   "id": "F044",
+   "path": [
+    "detailed-design",
+    "decisions"
+   ]
+  },
+  {
+   "id": "F050",
+   "path": [
+    "detailed-design",
+    "decisions"
+   ]
+  },
+  {
+   "id": "F010",
+   "path": [
+    "detailed-design",
+    "overview"
+   ]
+  },
+  {
+   "id": "F014",
+   "path": [
+    "detailed-design",
+    "overview"
+   ]
+  },
+  {
+   "id": "F022",
+   "path": [
+    "detailed-design",
+    "overview"
+   ]
+  },
+  {
+   "id": "F028",
+   "path": [
+    "detailed-design",
+    "overview"
+   ]
+  },
+  {
+   "id": "F032",
+   "path": [
+    "detailed-design",
+    "overview"
+   ]
+  },
+  {
+   "id": "F037",
+   "path": [
+    "detailed-design",
+    "overview"
+   ]
+  },
+  {
+   "id": "F047",
+   "path": [
+    "detailed-design",
+    "overview"
+   ]
+  },
+  {
+   "id": "F007",
+   "path": [
+    "detailed-design",
+    "problems"
+   ]
+  },
+  {
+   "id": "F012",
+   "path": [
+    "final-review",
+    "decisions"
+   ]
+  },
+  {
+   "id": "F019",
+   "path": [
+    "final-review",
+    "decisions"
+   ]
+  },
+  {
+   "id": "F039",
+   "path": [
+    "final-review",
+    "decisions"
+   ]
+  },
+  {
+   "id": "F006",
+   "path": [
+    "final-review",
+    "overview"
+   ]
+  },
+  {
+   "id": "F009",
+   "path": [
+    "final-review",
+    "overview"
+   ]
+  },
+  {
+   "id": "F018",
+   "path": [
+    "final-review",
+    "overview"
+   ]
+  },
+  {
+   "id": "F027",
+   "path": [
+    "final-review",
+    "overview"
+   ]
+  },
+  {
+   "id": "F049",
+   "path": [
+    "final-review",
+    "overview"
+   ]
+  },
+  {
+   "id": "F030",
+   "path": [
+    "kickoff",
+    "actions"
+   ]
+  },
+  {
+   "id": "F001",
+   "path": [
+    "kickoff",
+    "decisions"
+   ]
+  },
+  {
+   "id": "F003",
+   "path": [
+    "kickoff",
+    "decisions"
+   ]
+  },
+  {
+   "id": "F008",
+   "path": [
+    "kickoff",
+    "decisions"
+   ]
+  },
+  {
+   "id": "F023",
+   "path": [
+    "kickoff",
+    "decisions"
+   ]
+  },
+  {
+   "id": "F026",
+   "path": [
+    "kickoff",
+    "decisions"
+   ]
+  },
+  {
+   "id": "F046",
+   "path": [
+    "kickoff",
+    "decisions"
+   ]
+  },
+  {
+   "id": "F004",
+   "path": [
+    "kickoff",
+    "overview"
+   ]
+  },
+  {
+   "id": "F005",
+   "path": [
+    "kickoff",
+    "overview"
+   ]
+  },
+  {
+   "id": "F015",
+   "path": [
+    "kickoff",
+    "overview"
+   ]
+  },
+  {
+   "id": "F031",
+   "path": [
+    "kickoff",
+    "overview"
+   ]
+  },
+  {
+   "id": "F034",
+   "path": [
+    "kickoff",
+    "overview"
+   ]
+  },
+  {
+   "id": "F035",
+   "path": [
+    "kickoff",
+    "overview"
+   ]
+  },
+  {
+   "id": "F041",
+   "path": [
+    "kickoff",
+    "overview"
+   ]
+  },
+  {
+   "id": "F045",
+   "path": [
+    "kickoff",
+    "overview"
+   ]
+  },
+  {
+   "id": "F048",
+   "path": [
+    "kickoff",
+    "overview"
+   ]
+  },
+  {
+   "id": "F051",
+   "path": [
+    "kickoff",
+    "overview"
+   ]
+  },
+  {
+   "id": "F036",
+   "path": [
+    "kickoff",
+    "problems"
+   ]
+  }
+ ]
+}

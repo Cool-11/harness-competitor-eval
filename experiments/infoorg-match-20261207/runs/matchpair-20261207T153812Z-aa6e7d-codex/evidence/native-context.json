@@ -1,0 +1,5 @@
+{
+  "provider": "deepseek",
+  "model": "deepseek-flash",
+  "source": "evidence\\sessions\\2026\\12\\07\\rollout-2026-12-07T15-40-56-01a2512a-4e8e-7501-9531-b48db79c41d7.jsonl"
+}

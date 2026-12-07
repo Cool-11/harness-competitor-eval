@@ -26,6 +26,11 @@ def sha(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def lf_bytes(path: Path) -> bytes:
+    """评分器按平台写行尾（Windows CRLF / Linux LF），比较前只规范化行尾。"""
+    return path.read_bytes().replace(b"\r\n", b"\n")
+
+
 def audit_coverage(formal: dict, coverage: dict) -> dict:
     rows = formal["included"]
     cells = {(row["task"], row["product"]) for row in rows}
@@ -160,8 +165,9 @@ def audit_matched_pair(repo: Path) -> dict:
             scored = subprocess.run([sys.executable, str(source_root / "judge/benchmark/run_task.py"),
                                      "score", str(copied)], capture_output=True, text=True,
                                     encoding="utf-8", errors="replace")
-            if (scored.returncode or sha(copied / "result.json") != entry["replay"]["result_sha256"]
-                    or sha(copied / "output.json") != entry["replay"]["output_sha256"]):
+            if (scored.returncode
+                    or lf_bytes(copied / "result.json") != lf_bytes(run / "result.json")
+                    or lf_bytes(copied / "output.json") != lf_bytes(run / "output.json")):
                 raise ValueError(f"matched pilot official scorer replay changed: {run.name}")
         scores[row["product"]] = result["structure_score"]
     delta = scores["dsh"] - scores["codex"]

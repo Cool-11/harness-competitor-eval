@@ -1,0 +1,15 @@
+{
+  "run_id": "matchpair-20261207T153812Z-aa6e7d-dsh",
+  "product": "dsh",
+  "model_requested": "deepseek-flash",
+  "model_observed": "deepseek-flash",
+  "provider_observed": "deepseek-official",
+  "execution_exit_code": 0,
+  "timed_out": false,
+  "official_scorer_exit_code": 0,
+  "native_score": 0.4871474102354137,
+  "valid_output": true,
+  "unplaced": 0,
+  "adjudication": "pending_review",
+  "comparison_admission": "exploratory_only"
+}

@@ -1,0 +1,15 @@
+{
+  "run_id": "matchpair-20261207T153812Z-aa6e7d-codex",
+  "product": "codex",
+  "model_requested": "deepseek-flash",
+  "model_observed": "deepseek-flash",
+  "provider_observed": "deepseek",
+  "execution_exit_code": 0,
+  "timed_out": false,
+  "official_scorer_exit_code": 0,
+  "native_score": 0.4534899314706755,
+  "valid_output": true,
+  "unplaced": 0,
+  "adjudication": "pending_review",
+  "comparison_admission": "exploratory_only"
+}

@@ -1,0 +1,3 @@
+Replace path to kubeconfig file for webhooks by allowing auth configuration within the new file structure Allow ordering of super user authorizer (always allow user group; `system:masters`) so that it can be moved from the beginning of the auth chain. Deciding whether ABAC should be continued to be used by the users.
+
+> Note: The above may be revisited in future alpha iterations of this KEP or as a separate KEP (for e.g., the superuser authorizer)

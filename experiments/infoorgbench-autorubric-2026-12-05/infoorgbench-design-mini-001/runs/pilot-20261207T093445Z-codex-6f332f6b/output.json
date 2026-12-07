@@ -1,0 +1,256 @@
+{
+ "assignments": [
+  {
+   "id": "F017",
+   "path": [
+    "auth",
+    "authorization-config"
+   ]
+  },
+  {
+   "id": "F026",
+   "path": [
+    "auth",
+    "authorization-config"
+   ]
+  },
+  {
+   "id": "F029",
+   "path": [
+    "auth",
+    "authorization-config"
+   ]
+  },
+  {
+   "id": "F006",
+   "path": [
+    "auth",
+    "client-exec-proxy"
+   ]
+  },
+  {
+   "id": "F020",
+   "path": [
+    "auth",
+    "client-exec-proxy"
+   ]
+  },
+  {
+   "id": "F021",
+   "path": [
+    "auth",
+    "client-exec-proxy"
+   ]
+  },
+  {
+   "id": "F018",
+   "path": [
+    "auth",
+    "restricted-impersonation"
+   ]
+  },
+  {
+   "id": "F019",
+   "path": [
+    "auth",
+    "restricted-impersonation"
+   ]
+  },
+  {
+   "id": "F023",
+   "path": [
+    "auth",
+    "restricted-impersonation"
+   ]
+  },
+  {
+   "id": "F007",
+   "path": [
+    "cli",
+    "kubectl-plugin-subcommands"
+   ]
+  },
+  {
+   "id": "F025",
+   "path": [
+    "cli",
+    "kubectl-plugin-subcommands"
+   ]
+  },
+  {
+   "id": "F033",
+   "path": [
+    "cli",
+    "kubectl-plugin-subcommands"
+   ]
+  },
+  {
+   "id": "F002",
+   "path": [
+    "cli",
+    "kustomize-declarative-config"
+   ]
+  },
+  {
+   "id": "F004",
+   "path": [
+    "cli",
+    "kustomize-declarative-config"
+   ]
+  },
+  {
+   "id": "F031",
+   "path": [
+    "cli",
+    "kustomize-declarative-config"
+   ]
+  },
+  {
+   "id": "F011",
+   "path": [
+    "cli",
+    "kustomize-file-processing"
+   ]
+  },
+  {
+   "id": "F016",
+   "path": [
+    "cli",
+    "kustomize-file-processing"
+   ]
+  },
+  {
+   "id": "F032",
+   "path": [
+    "cli",
+    "kustomize-file-processing"
+   ]
+  },
+  {
+   "id": "F010",
+   "path": [
+    "multicluster",
+    "cluster-profile"
+   ]
+  },
+  {
+   "id": "F015",
+   "path": [
+    "multicluster",
+    "cluster-profile"
+   ]
+  },
+  {
+   "id": "F024",
+   "path": [
+    "multicluster",
+    "cluster-profile"
+   ]
+  },
+  {
+   "id": "F030",
+   "path": [
+    "multicluster",
+    "cluster-profile"
+   ]
+  },
+  {
+   "id": "F034",
+   "path": [
+    "multicluster",
+    "cluster-profile"
+   ]
+  },
+  {
+   "id": "F036",
+   "path": [
+    "multicluster",
+    "cluster-profile"
+   ]
+  },
+  {
+   "id": "F005",
+   "path": [
+    "multicluster",
+    "multicluster-services"
+   ]
+  },
+  {
+   "id": "F013",
+   "path": [
+    "multicluster",
+    "multicluster-services"
+   ]
+  },
+  {
+   "id": "F035",
+   "path": [
+    "multicluster",
+    "multicluster-services"
+   ]
+  },
+  {
+   "id": "F001",
+   "path": [
+    "network",
+    "admin-network-policy"
+   ]
+  },
+  {
+   "id": "F027",
+   "path": [
+    "network",
+    "admin-network-policy"
+   ]
+  },
+  {
+   "id": "F028",
+   "path": [
+    "network",
+    "admin-network-policy"
+   ]
+  },
+  {
+   "id": "F008",
+   "path": [
+    "network",
+    "ip-cidr-validation"
+   ]
+  },
+  {
+   "id": "F009",
+   "path": [
+    "network",
+    "ip-cidr-validation"
+   ]
+  },
+  {
+   "id": "F012",
+   "path": [
+    "network",
+    "ip-cidr-validation"
+   ]
+  },
+  {
+   "id": "F003",
+   "path": [
+    "network",
+    "kube-proxy-configuration"
+   ]
+  },
+  {
+   "id": "F014",
+   "path": [
+    "network",
+    "kube-proxy-configuration"
+   ]
+  },
+  {
+   "id": "F022",
+   "path": [
+    "network",
+    "kube-proxy-configuration"
+   ]
+  }
+ ]
+}

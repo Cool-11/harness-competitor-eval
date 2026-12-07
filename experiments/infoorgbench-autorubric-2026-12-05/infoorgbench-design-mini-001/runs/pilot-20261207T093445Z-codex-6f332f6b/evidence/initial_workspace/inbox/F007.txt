@@ -1,0 +1,3 @@
+Security considerations are the same with executing other external plugins and there is no additional risk.
+
+In terms of risk considerations, users may adopt external plugins that do not exist as subcommand(e.g. `kubectl create foo`) but afterwards built-in subcommand with the same name might be added. This brings about a risk about breaking users' scripts which rely on external plugins. To overcome that problem, there should be a some form of forcing mechanism to select external plugin instead built-in subcommand. `KUBECTL_ENABLE_CMD_SHADOW` flag can also be used also for that purpose in later stages to provide a way to the users always using external plugin instead built-in subcommand.

@@ -1,0 +1,13 @@
+{
+ "task": "Design/mini-001",
+ "family": "Design",
+ "valid_output": true,
+ "structure_score": 0.9490781387181738,
+ "pooled_triplet_f1": 0.9945235487404163,
+ "folder_economy": 1.0,
+ "parent_recall": 1.0,
+ "leaf_recall": 0.9166666666666666,
+ "exact_tree": false,
+ "unplaced": 0,
+ "problems": []
+}

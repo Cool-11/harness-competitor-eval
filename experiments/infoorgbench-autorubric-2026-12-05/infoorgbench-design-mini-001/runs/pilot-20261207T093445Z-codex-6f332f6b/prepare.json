@@ -1,0 +1,11 @@
+{
+  "run_id": "pilot-20261207T093445Z-codex-6f332f6b",
+  "product": "codex",
+  "model": "gpt-6-sol",
+  "record_type": "product_run_candidate",
+  "task": "Design/mini-001",
+  "prompt_sha256": "d25163feb8c5326f88a46ffe2f16be52b41227748419904ae5fa8a711a0a8738",
+  "task_revision": "98b7dc9d6738cfaa97db97850df6fcc1ee90b988",
+  "status": "prepared_not_started",
+  "network_config": "HTTPS_PROXY=http://host.docker.internal:12000"
+}

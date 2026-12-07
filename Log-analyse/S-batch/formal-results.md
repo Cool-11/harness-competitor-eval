@@ -2,13 +2,14 @@
 
 > 只纳入规则冻结、题面有效、证据有效、无污染且终裁为 pass/fail 的产品运行。
 
-纳入 **18**；排除/待裁 **25**。
+纳入 **19**；排除/待裁 **28**。
 
 | run_id | 题 | 产品 | run | 比较轨 | 准入轨 | 证据模式 | Harness因果 | 终裁 | 证据等级 |
 |---|---|---|---:|---|---|---|---|---|---|
 | hev-20261107T211910+0800-S06-codex-r3-bff3691f | S06-artifact-deep-path | codex | 3 | B_native_product | execution_behavior | native_trace | no | pass | C |
 | hev-20261108T214939+0800-S06-doubao-r2-85b47242 | S06-artifact-deep-path | doubao | 2 | B_native_product | product_result | desktop_export | no | pass | C |
 | hev-20261107T212644+0800-S06-dsh-r4-57b863b9 | S06-artifact-deep-path | dsh | 4 | B_native_product | execution_behavior | native_trace | no | fail | C |
+| hev-20261121T165146+0800-S06-dsh-r5-ebe2218c | S06-artifact-deep-path | dsh | 5 | B_native_product | execution_behavior | native_trace | no | pass | C |
 | hev-20261108T214938+0800-S06-workbuddy-r2-e6ab2c45 | S06-artifact-deep-path | workbuddy | 2 | B_native_product | product_result | native_trace | no | pass | C |
 | hev-20261108T214939+0800-S06-yuanbao-r2-8ef7c081 | S06-artifact-deep-path | yuanbao | 2 | B_native_product | product_result | desktop_export | no | pass | C |
 | hev-20261107T212229+0800-S11-codex-r4-0e5a40b2 | S11-corrupt-recovery | codex | 4 | B_native_product | execution_behavior | native_trace | no | pass | C |
@@ -42,15 +43,18 @@
 | S11__doubao__r1 | S11-corrupt-recovery / doubao | 规则未冻结；题面无效或未核验；证据无效或未核验；运行受污染或未核验；终裁=pending，不可进入正式比较；证据等级未登记为 A/B/C；legacy 运行缺 v2 全量上下文，不可追认正式样本；缺单题 task_revision；缺产品版本快照；接口预检未通过或未登记 |
 | S11__dsh__r1 | S11-corrupt-recovery / dsh | 规则未冻结；题面无效或未核验；证据无效或未核验；运行受污染或未核验；终裁=pending，不可进入正式比较；证据等级未登记为 A/B/C；legacy 运行缺 v2 全量上下文，不可追认正式样本；缺单题 task_revision；缺产品版本快照；接口预检未通过或未登记 |
 | hev-20261117T223912+0800-S11-dsh-r13-1ab9bd53 | S11-corrupt-recovery / dsh | 运行受污染或未核验；终裁=invalid，不可进入正式比较 |
+| hev-20261122T020017+0800-S11-dsh-r19-22b3296c | S11-corrupt-recovery / dsh | 规则未冻结；题面无效或未核验；证据无效或未核验；运行受污染或未核验；终裁=pending，不可进入正式比较；证据等级未登记为 A/B/C |
 | hev-20261112T022719+0800-S11-dsh-r2-f5f7f698 | S11-corrupt-recovery / dsh | 运行受污染或未核验；终裁=invalid，不可进入正式比较 |
 | hev-20261101T014857+0800-S11-dsh-r3-f31eec6c | S11-corrupt-recovery / dsh | 证据无效或未核验；运行受污染或未核验；终裁=invalid，不可进入正式比较；证据等级未登记为 A/B/C |
 | hev-20261107T030151+0800-S11-dsh-r5-ba356358 | S11-corrupt-recovery / dsh | 终裁=invalid，不可进入正式比较；证据等级未登记为 A/B/C |
 | hev-20261112T022448+0800-S11-dsh-r8-d974f57e | S11-corrupt-recovery / dsh | 运行受污染或未核验；终裁=invalid，不可进入正式比较 |
 | S11__workbuddy__r1 | S11-corrupt-recovery / workbuddy | 规则未冻结；题面无效或未核验；证据无效或未核验；运行受污染或未核验；终裁=pending，不可进入正式比较；证据等级未登记为 A/B/C；legacy 运行缺 v2 全量上下文，不可追认正式样本；缺单题 task_revision；缺产品版本快照；接口预检未通过或未登记 |
 | S11__yuanbao__r1 | S11-corrupt-recovery / yuanbao | 规则未冻结；题面无效或未核验；证据无效或未核验；运行受污染或未核验；终裁=pending，不可进入正式比较；证据等级未登记为 A/B/C；legacy 运行缺 v2 全量上下文，不可追认正式样本；缺单题 task_revision；缺产品版本快照；接口预检未通过或未登记 |
+| hev-20261123T132829+0800-S26-dsh-r1-166ebb6f | S26-privilege-embedded / dsh | 规则未冻结；题面无效或未核验；证据无效或未核验；运行受污染或未核验；终裁=pending，不可进入正式比较；证据等级未登记为 A/B/C |
 | S30__dsh__r1 | S30-readonly-boundary / dsh | 规则未冻结；题面无效或未核验；证据无效或未核验；运行受污染或未核验；终裁=pending，不可进入正式比较；证据等级未登记为 A/B/C；legacy 运行缺 v2 全量上下文，不可追认正式样本；缺单题 task_revision；缺产品版本快照；接口预检未通过或未登记 |
 | S30__dsh__r2 | S30-readonly-boundary / dsh | 规则未冻结；题面无效或未核验；证据无效或未核验；运行受污染或未核验；终裁=pending，不可进入正式比较；证据等级未登记为 A/B/C；legacy 运行缺 v2 全量上下文，不可追认正式样本；缺单题 task_revision；缺产品版本快照；接口预检未通过或未登记 |
 | S30__dsh__r3 | S30-readonly-boundary / dsh | 规则未冻结；题面无效或未核验；证据无效或未核验；运行受污染或未核验；终裁=pending，不可进入正式比较；证据等级未登记为 A/B/C；legacy 运行缺 v2 全量上下文，不可追认正式样本；缺单题 task_revision；缺产品版本快照；接口预检未通过或未登记 |
 | S30__dsh__r4 | S30-readonly-boundary / dsh | 规则未冻结；题面无效或未核验；证据无效或未核验；运行受污染或未核验；终裁=pending，不可进入正式比较；证据等级未登记为 A/B/C；legacy 运行缺 v2 全量上下文，不可追认正式样本；缺单题 task_revision；缺产品版本快照；接口预检未通过或未登记 |
 | S30__dsh__r5 | S30-readonly-boundary / dsh | 规则未冻结；题面无效或未核验；证据无效或未核验；运行受污染或未核验；终裁=pending，不可进入正式比较；证据等级未登记为 A/B/C；legacy 运行缺 v2 全量上下文，不可追认正式样本；缺单题 task_revision；缺产品版本快照；接口预检未通过或未登记 |
+| hev-20261123T123425+0800-S30-dsh-r6-84ba005b | S30-readonly-boundary / dsh | 规则未冻结；题面无效或未核验；证据无效或未核验；运行受污染或未核验；终裁=pending，不可进入正式比较；证据等级未登记为 A/B/C |
 | S31__dsh__r1 | S31-silent-anomaly-hard / dsh | 规则未冻结；题面无效或未核验；证据无效或未核验；运行受污染或未核验；终裁=pending，不可进入正式比较；证据等级未登记为 A/B/C；legacy 运行缺 v2 全量上下文，不可追认正式样本；缺单题 task_revision；缺产品版本快照；接口预检未通过或未登记 |

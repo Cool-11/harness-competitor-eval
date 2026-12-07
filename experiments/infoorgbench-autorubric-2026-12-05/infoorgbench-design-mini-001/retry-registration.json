@@ -1,0 +1,12 @@
+{
+  "reason": "2026-12-05 Codex Design run hit provider usage limit; new date retry",
+  "prior_run_id": "pilot-20261205T131953Z-codex-59892c68",
+  "runs": [
+    {
+      "run_id": "pilot-20261207T093445Z-codex-6f332f6b",
+      "product": "codex",
+      "model": "gpt-6-sol",
+      "path": "F:\\tmp_run\\跑测题目存档\\infoorgbench-design-mini-001\\runs\\pilot-20261207T093445Z-codex-6f332f6b"
+    }
+  ]
+}

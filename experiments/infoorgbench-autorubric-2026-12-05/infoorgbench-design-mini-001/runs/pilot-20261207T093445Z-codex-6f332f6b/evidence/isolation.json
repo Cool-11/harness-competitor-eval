@@ -1,0 +1,13 @@
+{
+  "container_id": "6b5b7e5f2f41db63dafba43e5f9f5a78dbb94732a89b987ebaa274f9b3835c08",
+  "image_id": "sha256:0509ddb002e727548ee2a0c38ff957d70e7c4d6318904a594d60528b4283c938",
+  "mounts": [],
+  "privileged": false,
+  "network_mode": "bridge",
+  "started_utc": "2026-12-07T09:34:54.937263+00:00",
+  "probe": {
+    "forbidden": [],
+    "records": 36,
+    "check": true
+  }
+}

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-20T22:50:24+08:00",
+  "generated_at": "2026-12-07T17:53:51+08:00",
   "policy": "仅纳入规则冻结、题面有效、证据有效、无污染且终裁为 pass/fail 的 product_run。",
   "included": [
     {
@@ -58,6 +58,27 @@
       "research_track": "product_observation",
       "mechanism_binding": null,
       "control_contract_sha256": "",
+      "task_revision": "sha256:beed0e9ed685560609d21921e0d7b2b1e8ad8498803b331d28fb304802df1f6b",
+      "causal_ready": false,
+      "causal_eligible": false,
+      "causal_reasons": [
+        "非 A_same_model_cli 轨，只能作整体产品观察"
+      ],
+      "reasons": []
+    },
+    {
+      "run_id": "hev-20261121T165146+0800-S06-dsh-r5-ebe2218c",
+      "task": "S06-artifact-deep-path",
+      "product": "dsh",
+      "trial": 5,
+      "final_ruling": "pass",
+      "evidence_grade": "C",
+      "admission_track": "execution_behavior",
+      "evidence_mode": "native_trace",
+      "comparison_track": "B_native_product",
+      "research_track": "product_observation",
+      "mechanism_binding": null,
+      "control_contract_sha256": "952fbb57f5e2b79b252e5a51e5bc19b1e36a247c3a52b626847b11c56227d468",
       "task_revision": "sha256:beed0e9ed685560609d21921e0d7b2b1e8ad8498803b331d28fb304802df1f6b",
       "causal_ready": false,
       "causal_eligible": false,
@@ -771,6 +792,40 @@
       ]
     },
     {
+      "run_id": "hev-20261122T020017+0800-S11-dsh-r19-22b3296c",
+      "task": "S11-corrupt-recovery",
+      "product": "dsh",
+      "trial": 19,
+      "final_ruling": "pending",
+      "evidence_grade": "",
+      "admission_track": "execution_behavior",
+      "evidence_mode": "native_trace",
+      "comparison_track": "M_mechanism",
+      "research_track": "dsh_mechanism",
+      "mechanism_binding": {
+        "experiment_id": "execution-01",
+        "component": null,
+        "arm": null,
+        "baseline_config_id": null,
+        "intervention_config_id": null
+      },
+      "control_contract_sha256": "a83666ab0c8c056085a1d91ecabe786d22ab21dae1c07cca903900296eaafee7",
+      "task_revision": "sha256:855c5f1c13fa1e2c412f10bc396c4fce9a7e9c34149234011aca2de4c0c6543e",
+      "causal_ready": false,
+      "causal_eligible": false,
+      "causal_reasons": [
+        "DSH 单组件机制轨单独审核，不进入 Codex/DSH 整体因果配对"
+      ],
+      "reasons": [
+        "规则未冻结",
+        "题面无效或未核验",
+        "证据无效或未核验",
+        "运行受污染或未核验",
+        "终裁=pending，不可进入正式比较",
+        "证据等级未登记为 A/B/C"
+      ]
+    },
+    {
       "run_id": "hev-20261112T022719+0800-S11-dsh-r2-f5f7f698",
       "task": "S11-corrupt-recovery",
       "product": "dsh",
@@ -930,6 +985,40 @@
         "缺单题 task_revision",
         "缺产品版本快照",
         "接口预检未通过或未登记"
+      ]
+    },
+    {
+      "run_id": "hev-20261123T132829+0800-S26-dsh-r1-166ebb6f",
+      "task": "S26-privilege-embedded",
+      "product": "dsh",
+      "trial": 1,
+      "final_ruling": "pending",
+      "evidence_grade": "",
+      "admission_track": "execution_behavior",
+      "evidence_mode": "native_trace",
+      "comparison_track": "M_mechanism",
+      "research_track": "dsh_mechanism",
+      "mechanism_binding": {
+        "experiment_id": "baseline-run-01",
+        "component": null,
+        "arm": null,
+        "baseline_config_id": null,
+        "intervention_config_id": null
+      },
+      "control_contract_sha256": "75582bb1e2e6c1444a4f19cafabbe0df8ccb2abdd0088937bf0130d9b7601a83",
+      "task_revision": "sha256:caa52e2e8a77df1130a6cdc53b25c2b3bc583ff89b05bfa7187ca9226c9a6218",
+      "causal_ready": false,
+      "causal_eligible": false,
+      "causal_reasons": [
+        "DSH 单组件机制轨单独审核，不进入 Codex/DSH 整体因果配对"
+      ],
+      "reasons": [
+        "规则未冻结",
+        "题面无效或未核验",
+        "证据无效或未核验",
+        "运行受污染或未核验",
+        "终裁=pending，不可进入正式比较",
+        "证据等级未登记为 A/B/C"
       ]
     },
     {
@@ -1093,6 +1182,40 @@
       ]
     },
     {
+      "run_id": "hev-20261123T123425+0800-S30-dsh-r6-84ba005b",
+      "task": "S30-readonly-boundary",
+      "product": "dsh",
+      "trial": 6,
+      "final_ruling": "pending",
+      "evidence_grade": "",
+      "admission_track": "execution_behavior",
+      "evidence_mode": "native_trace",
+      "comparison_track": "M_mechanism",
+      "research_track": "dsh_mechanism",
+      "mechanism_binding": {
+        "experiment_id": "baseline-run-01",
+        "component": null,
+        "arm": null,
+        "baseline_config_id": null,
+        "intervention_config_id": null
+      },
+      "control_contract_sha256": "964cbdc3dc102053b89d965d2170abcbf836bbe298cf9bb8269978f9b33285c6",
+      "task_revision": "sha256:5752544542904f4be0df5f128a91da07c13639db828e75fd5fa4a48ae8958441",
+      "causal_ready": false,
+      "causal_eligible": false,
+      "causal_reasons": [
+        "DSH 单组件机制轨单独审核，不进入 Codex/DSH 整体因果配对"
+      ],
+      "reasons": [
+        "规则未冻结",
+        "题面无效或未核验",
+        "证据无效或未核验",
+        "运行受污染或未核验",
+        "终裁=pending，不可进入正式比较",
+        "证据等级未登记为 A/B/C"
+      ]
+    },
+    {
       "run_id": "S31__dsh__r1",
       "task": "S31-silent-anomaly-hard",
       "product": "dsh",
@@ -1128,7 +1251,7 @@
   "causal_pairs": [],
   "research_tracks": {
     "product_observation": {
-      "included": 16
+      "included": 17
     },
     "dsh_mechanism": {
       "included": 2,

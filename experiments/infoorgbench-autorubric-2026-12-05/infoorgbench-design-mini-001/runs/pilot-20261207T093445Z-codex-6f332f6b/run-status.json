@@ -1,0 +1,26 @@
+{
+  "run_id": "pilot-20261207T093445Z-codex-6f332f6b",
+  "product": "codex",
+  "execution_exit_code": 0,
+  "timed_out": false,
+  "official_scorer_exit_code": 0,
+  "adjudication": "pass",
+  "comparison_admission": "included_as_configuration_observation",
+  "model_observed": "gpt-6-sol",
+  "provider_observed": "openai",
+  "score_recompute_identical": true,
+  "valid_output": true,
+  "native_score": 0.9490781387181738,
+  "human_signoff": "signed",
+  "reviewed_by": "author_self_review (user-confirmed)",
+  "signoff": {
+    "by": "hjs",
+    "role": "author_self_review",
+    "date": "2026-12-07",
+    "recorded_utc": "2026-12-07T09:51:01.714956+00:00",
+    "basis": "user message: 签署选择为确认；签署人为hjs 日期12月7号",
+    "packet": "_registry/确认表-2026-12-07-Design-Codex补跑.md",
+    "scope": "Design/mini-001 Codex retry only",
+    "limits": "single trial; different models; no causal or stability claim"
+  }
+}

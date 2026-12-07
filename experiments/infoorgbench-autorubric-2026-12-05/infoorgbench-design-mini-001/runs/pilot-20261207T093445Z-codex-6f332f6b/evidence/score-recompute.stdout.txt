@@ -1,0 +1,8 @@
+Task Design/mini-001: valid output
+  Structure Score        94.9
+  Pooled triplet F1      99.5
+  Folder-economy penalty 0.0
+  Parent-level recall    100.0
+  Leaf-level recall      91.7
+  Records left in inbox  0
+Saved F:\tmp_run\�ܲ���Ŀ�浵\infoorgbench-design-mini-001\runs\pilot-20261207T093445Z-codex-6f332f6b\result.json

@@ -10,6 +10,7 @@ from datetime import datetime, timezone
 
 A = Path(sys.argv[1])
 STRICT = '--strict' in sys.argv
+ONLY_RUN = sys.argv[sys.argv.index('--run-id') + 1] if '--run-id' in sys.argv else None
 now = datetime.now(timezone.utc).isoformat()
 NA_REASON = {
     'D3': 'no controlled failure injection',
@@ -85,7 +86,15 @@ def check(name, ok, detail):
 rows = []
 failures = []
 for task_root in sorted(p for p in A.iterdir() if p.is_dir() and (p / 'source.lock.json').exists()):
-    for run in sorted((task_root / 'runs').iterdir()):
+    run_dirs = list((task_root / 'runs').iterdir())
+    studies = task_root / 'controlled-pairs'
+    if studies.is_dir():
+        run_dirs.extend(run for study in studies.iterdir()
+                        if study.is_dir() and (study / 'runs').is_dir()
+                        for run in (study / 'runs').iterdir())
+    for run in sorted(run_dirs):
+        if ONLY_RUN and run.name != ONLY_RUN:
+            continue
         if not run.is_dir():
             continue
         ev = run / 'evidence'

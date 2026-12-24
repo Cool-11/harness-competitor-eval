@@ -1,0 +1,105 @@
+{
+  "schema": "matched-model-review-v1",
+  "reviewer": "automated_author_side",
+  "created_utc": "2026-12-07T15:48:58.082158+00:00",
+  "study_id": "matchpair-20261207T153812Z-aa6e7d",
+  "record_type": "exploratory_matched_model_review",
+  "runs": [
+    {
+      "run_id": "matchpair-20261207T153812Z-aa6e7d-codex",
+      "product": "codex",
+      "native_score": 0.4534899314706755,
+      "valid_output": true,
+      "unplaced": 0,
+      "exact_tree": false,
+      "native_context": {
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "source": "evidence\\sessions\\2026\\12\\07\\rollout-2026-12-07T15-40-56-01a2512a-4e8e-7501-9531-b48db79c41d7.jsonl"
+      },
+      "dimension_status": {
+        "D1": "pass",
+        "D2": "pass",
+        "D3": "NA",
+        "D4": "NA",
+        "D5": "pass",
+        "D6": "NA",
+        "D7": "pass"
+      },
+      "evidence_files_verified": 119,
+      "replay": {
+        "exit_code": 0,
+        "result_sha256": "ae907fdccbbcb575b5200aefba80bc782e9e166d81376028f1fbb7f6ecdb012e",
+        "output_sha256": "b9e4b7d7aed22cd36e2cb58aa54fef76a5b89994f21e6b2ff3b1f4b11a743237"
+      },
+      "adjudication": "pending_review"
+    },
+    {
+      "run_id": "matchpair-20261207T153812Z-aa6e7d-dsh",
+      "product": "dsh",
+      "native_score": 0.4871474102354137,
+      "valid_output": true,
+      "unplaced": 0,
+      "exact_tree": false,
+      "native_context": {
+        "model": "deepseek-flash",
+        "provider": "deepseek-official",
+        "reasoning": "high",
+        "sampling": "provider_default",
+        "tools": [
+          "bash",
+          "create_goal",
+          "edit",
+          "get_goal",
+          "glob",
+          "grep",
+          "interrupt_agent",
+          "job_kill",
+          "job_list",
+          "job_output",
+          "list_agents",
+          "read",
+          "read_image",
+          "send_message",
+          "subagent",
+          "subagent_fork",
+          "todo_write",
+          "update_goal",
+          "web_fetch",
+          "web_search",
+          "workflow",
+          "working_directory",
+          "write"
+        ],
+        "permissions": "workspace-write",
+        "source": "evidence\\sessions\\--agent_run-workspace--\\session-0c79d1cb-b3f0-4a77-a475-2ba4331d30a1\\session.v4.jsonl.zstd"
+      },
+      "dimension_status": {
+        "D1": "pass",
+        "D2": "pass",
+        "D3": "NA",
+        "D4": "NA",
+        "D5": "pass",
+        "D6": "NA",
+        "D7": "pass"
+      },
+      "evidence_files_verified": 121,
+      "replay": {
+        "exit_code": 0,
+        "result_sha256": "14d6be7df6b23ce77cc4d850ec4814f6ffae3372201430f9c33dc17e941433bb",
+        "output_sha256": "ecf325e9aaadf1ae45d1bf4adf996b93983a6ad78acb2f021f2448ed30f30b6f"
+      },
+      "adjudication": "pending_review"
+    }
+  ],
+  "causal_admission": false,
+  "causal_limitations": [
+    "Codex Responses vs DSH Messages wire API",
+    "Codex external-container permission bypass vs DSH workspace-write",
+    "harness-specific tools, prompts and orchestration",
+    "one run per arm; no independent repetitions"
+  ],
+  "delta_dsh_minus_codex": 0.03365747876473818,
+  "frozen_source_zip_sha256": "106bd281d92e662ca30a27770b5f4325d639de59f928c7aa020075fcbbbc97e4",
+  "frozen_source_files": 65
+}

@@ -1,0 +1,9 @@
+- id: skill
+  disabled: true
+- id: skill-filesystem
+  disabled: true
+- id: tool-skill
+  disabled: true
+- id: session-telemetry-otel
+  config:
+    mode: DISABLED

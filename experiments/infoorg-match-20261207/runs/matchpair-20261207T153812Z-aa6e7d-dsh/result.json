@@ -1,0 +1,13 @@
+{
+ "task": "Recap/mini-001",
+ "family": "Recap",
+ "valid_output": true,
+ "structure_score": 0.4871474102354137,
+ "pooled_triplet_f1": 0.5497792532256408,
+ "folder_economy": 0.9882352941176471,
+ "parent_recall": 0.5183044315992292,
+ "leaf_recall": 0.41211146838156487,
+ "exact_tree": false,
+ "unplaced": 0,
+ "problems": []
+}

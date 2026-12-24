@@ -1,0 +1,30 @@
+{
+  "run_id": "matchpair-20261207T153812Z-aa6e7d-dsh",
+  "product": "dsh",
+  "model_requested": "deepseek-flash",
+  "command": [
+    "docker",
+    "exec",
+    "-i",
+    "-w",
+    "/agent_run/workspace",
+    "hev-matchpair-20261207t153812z-aa6e7d-dsh",
+    "dsh",
+    "--profile",
+    "headless",
+    "--patch",
+    "/control/shared.yml",
+    "--permission-mode",
+    "workspace-write",
+    "--approval-policy",
+    "never",
+    "<prompt supplied separately>"
+  ],
+  "container_id": "8c7482e92f9c45ab43caa29cb4dff6090136edbb5e2b786bd98cc0e29cbebb5c",
+  "start_utc": "2026-12-07T15:42:50.821204+00:00",
+  "timeout_seconds": 600,
+  "end_utc": "2026-12-07T15:46:21.952678+00:00",
+  "elapsed_seconds": 211.13,
+  "exit_code": 0,
+  "timed_out": false
+}

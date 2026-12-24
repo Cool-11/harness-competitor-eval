@@ -1,0 +1,14 @@
+{
+  "record_type": "product_run_candidate",
+  "comparison_track": "exploratory_matched_model",
+  "run_id": "matchpair-20261207T153812Z-aa6e7d-dsh",
+  "product": "dsh",
+  "model": "deepseek-flash",
+  "provider": "DeepSeek API",
+  "reasoning": "high",
+  "sampling": "provider_default",
+  "task": "Recap/mini-001",
+  "task_revision": "98b7dc9d6738cfaa97db97850df6fcc1ee90b988",
+  "prompt_sha256": "3895a10949736fa6363fef12c764c8cbfa80b4a3d9f2dd6d1806c6a128225302",
+  "status": "prepared_not_started"
+}

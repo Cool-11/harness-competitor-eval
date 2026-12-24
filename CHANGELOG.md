@@ -6,6 +6,33 @@
 
 ---
 
+## [2026-12-25]
+
+### 新增
+
+- 对应 [#27](https://github.com/Cool-11/harness-competitor-eval/issues/27)、[#28](https://github.com/Cool-11/harness-competitor-eval/issues/28) 的[五款主报告](docs/reports/54-五款主报告-2026-12-25.md)和[复算账表](docs/reports/54-五款复算账表-2026-12-25.md)。`scripts/weekly_cutoff.py` 重建准入与覆盖，复算十格修订前后产物分、七维正式剖面与 Recap 探索分。历史终裁不变。
+- [来源核查与下批预注册](docs/55-来源核查与探针预注册-2026-12-25.md)核对 InfoOrgBench 两题的许可、声明和 87 条输入。新增 `scripts/fs_probe_comparator.py`，固定两轮比较器及 3.00 边界。未发射新场。
+
+### 修复
+
+- `scripts/issue17_audit.py` 修复链式不等比较漏报汇总分变化，检查结果、状态、复核分一致及产品、终裁一致。新增回归反例。
+
+### 文档
+
+- [周报 11](docs/周报/周报11-2026-12-25.md)及[周报索引](docs/周报/readme.md)补列 W9 和 W10 缺报情况。新增[独立复核清单](reviews/独立复核清单-2026-12-25.md)，保留待签状态。
+
+## [2026-12-08]
+
+### 修复
+
+- [4736934](https://github.com/Cool-11/harness-competitor-eval/commit/4736934) 只在比较重放输出时统一 CRLF/LF，冻结来源和运行哈希仍核原字节。此修复晚于 12 月 7 日截止版。
+
+## [2026-12-07]
+
+### 新增
+
+- [ee7afc0](https://github.com/Cool-11/harness-competitor-eval/commit/ee7afc0) 增加[覆盖与公开证据审计](docs/reports/52-Issue17整改复核与归因边界-2026-12-07.md)、同模型探索配对复算及 CI 核查。未增加正式准入。
+
 ## [2026-12-05]
 
 ### 新增

@@ -143,7 +143,8 @@ def audit_matched_pair(repo: Path) -> dict:
                 or launch["exit_code"] != 0 or launch["timed_out"]
                 or isolation["mounts"] or isolation["privileged"] or isolation["probe"]["records"] != 51
                 or not result["valid_output"] or result["unplaced"] != 0
-                or result["structure_score"] != status["native_score"] != entry["native_score"]):
+                or entry["adjudication"] != status["adjudication"] or entry["product"] != row["product"]
+                or not (result["structure_score"] == status["native_score"] == entry["native_score"])):
             raise ValueError(f"matched pilot admission/evidence mismatch: {run.name}")
         if {d: v["status"] for d, v in observation["dimensions"].items()} != entry["dimension_status"]:
             raise ValueError(f"matched pilot dimension observations changed: {run.name}")
